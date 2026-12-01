@@ -330,13 +330,30 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
 
 
 /* GENESIS 1.0.1 RC1 — MOBILE SHELL */
-#mobileSheetHeader,#mobileNav{display:none}
+#mobileSheetHeader,#mobileNav,#mobileHeader{display:none}
+#mobileHeader{position:fixed;top:0;left:0;right:0;z-index:25;padding:8px 10px 6px;background:linear-gradient(to bottom,rgba(5,5,5,.94),rgba(5,5,5,.72));border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+#mobileHeader .brand{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:6px 9px;margin:0;position:relative}
+#mobileHeader .mark{width:36px;height:36px;border-radius:8px;grid-column:1;grid-row:1}
+#mobileHeader .genesis-mark{width:26px;height:26px}
+#mobileHeader .brandIdentity{grid-column:2;grid-row:1;min-width:0;padding-right:42px}
+#mobileHeader h1{font-size:17px;letter-spacing:.11em;line-height:1.05}
+#mobileHeader .sub{font-size:8px;letter-spacing:.08em;margin-top:3px}
+#mobileHeader .brandDescriptor,#mobileHeader .brandMotto{display:none}
+#mobileHeader #brandActions{grid-column:1 / -1;grid-row:2;margin:0;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;gap:5px 6px;justify-content:center;align-items:center;flex:initial;width:100%}
+#mobileHeader #brandActions button#surpriseMe{grid-column:1 / -1;grid-row:1;justify-self:center;min-height:30px;font-size:11px!important;padding:5px 10px!important}
+#mobileHeader #brandActions a[href^="manual"]{grid-column:1;grid-row:2}
+#mobileHeader #brandActions #aboutOpen{grid-column:2;grid-row:2}
+#mobileHeader #brandActions #genesisLanguageWrap{grid-column:3;grid-row:2;justify-self:center}
+#mobilePanelToggle{position:absolute;right:10px;top:8px;width:36px;height:36px;min-height:36px;margin:0;padding:0;border:1px solid #444;border-radius:9px;background:rgba(10,10,10,.88);color:#eee;font-size:18px;font-weight:500;z-index:2}
+
 @media (max-width:700px) and (hover:none){
   html,body{height:100%;height:100dvh}
   #panel{position:fixed;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));left:10px;width:calc(100vw - 20px);max-height:min(72dvh,680px);padding:12px 12px 16px;border-radius:16px 16px 12px 12px;transform:translateY(calc(100% + 90px));opacity:0;visibility:hidden;transition:transform .24s ease,opacity .2s ease,visibility .24s;overflow-y:auto;overscroll-behavior:contain;z-index:30}
   #panel.mobile-open{transform:translateY(0);opacity:1;visibility:visible}
   #panel.hidden{display:block}
   #toggle{display:none}
+  #mobileHeader{display:block}
+  #panel .brand{display:none}
   #mobileSheetHeader{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;padding:2px 2px 9px;border-bottom:1px solid #292929}
   #mobileSheetTitle{font-size:11px;letter-spacing:.16em;font-weight:650;opacity:.82}
   #mobileSheetClose{width:32px;height:32px;margin:0;padding:0;border-radius:8px;font-size:22px;line-height:1;background:#151515;border-color:#333}
@@ -391,6 +408,7 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   <button id="welcomeExplore" type="button">Explore &amp; Create your own Genesis <span class="welcomeArrow">→</span></button>
 </div>
 <svg id="canvas" viewBox="-500 -500 1000 1000"><g id="universe"></g><g id="warpUniverse" opacity="0"></g></svg>
+<header id="mobileHeader" aria-label="GENESIS mobile header"><button id="mobilePanelToggle" type="button" title="Panel · P" aria-label="Toggle controls">P</button></header>
 <button id="bridgeToggle" aria-label="Show panel controls" title="Panel · P">P</button>
 
 <button id="toggle" title="Panel · P" aria-label="Toggle panel">P</button>
@@ -2784,8 +2802,13 @@ function labels(){
 
 function toggleBridgeOrPanel(){
   if(document.body.classList.contains('warp-mode')){
-    // First G after entering WARP must restore the bridge immediately.
+    // First P after entering WARP restores the bridge immediately.
     setBridgeHidden(false);
+    return;
+  }
+  if(typeof mobileLayoutQuery!=='undefined'&&mobileLayoutQuery.matches){
+    if(mobilePanel.classList.contains('mobile-open'))mobileCloseSheet();
+    else mobileOpenTarget(lastMobileTarget);
     return;
   }
   q('panel').classList.toggle('hidden');
@@ -3179,10 +3202,20 @@ welcomeExplore.onclick=()=>{
 };
 
 q('toggle').onclick=()=>q('panel').classList.toggle('hidden');
-// Mobile bottom-sheet navigation; desktop panel behavior remains unchanged.
-const mobilePanel=q('panel'), mobileNav=q('mobileNav');
+// Mobile header + bottom-sheet navigation; desktop panel behavior remains unchanged.
+const mobilePanel=q('panel'), mobileNav=q('mobileNav'), mobileHeader=q('mobileHeader');
+const mobileBrand=mobilePanel.querySelector('.brand'), mobileBrandHome=mobilePanel.querySelector('.panel-section');
+const mobileLayoutQuery=window.matchMedia('(max-width:700px) and (hover:none)');
+function placeBrandForViewport(){
+  if(mobileLayoutQuery.matches){if(mobileBrand.parentElement!==mobileHeader)mobileHeader.appendChild(mobileBrand);}
+  else if(mobileBrand.parentElement!==mobilePanel){mobilePanel.insertBefore(mobileBrand,mobileBrandHome);}
+}
+placeBrandForViewport();
+if(mobileLayoutQuery.addEventListener)mobileLayoutQuery.addEventListener('change',placeBrandForViewport);else mobileLayoutQuery.addListener(placeBrandForViewport);
+let lastMobileTarget='panelSection01';
 function mobileCloseSheet(){mobilePanel.classList.remove('mobile-open');document.body.classList.remove('mobile-sheet-open');mobileNav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));}
 function mobileOpenTarget(target){
+  lastMobileTarget=target;
   const sections=[...mobilePanel.querySelectorAll('.panel-section')];
   sections.forEach(section=>section.classList.remove('mobile-visible'));
   if(target==='more'){
@@ -3202,7 +3235,7 @@ mobileNav.querySelectorAll('button').forEach(button=>button.addEventListener('cl
   mobileOpenTarget(target);
 }));
 q('mobileSheetClose').addEventListener('click',mobileCloseSheet);
-
+q('mobilePanelToggle').addEventListener('click',toggleBridgeOrPanel);
 
 primitiveEditorButton.onclick=openPrimitiveEditor;
 q('primitiveLineMode').onclick=()=>primitiveSetMode('LINE');
