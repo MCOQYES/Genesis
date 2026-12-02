@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#fbfbfa"/>
+    <stop offset=".52" stop-color="#f4f4f2"/>
+    <stop offset="1" stop-color="#e9ecec"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".46" r=".65">
+    <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1b4a3e"/>
+    <stop offset=".5" stop-color="#0e302b"/>
+    <stop offset="1" stop-color="#071f1b"/>
+  </linearGradient>
+  <linearGradient id="needle" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5b8574"/>
+    <stop offset=".45" stop-color="#214f42"/>
+    <stop offset="1" stop-color="#09251f"/>
+  </linearGradient>
+  <radialGradient id="redBall" cx=".32" cy=".22" r=".8">
+    <stop offset="0" stop-color="#ffb5a8"/>
+    <stop offset=".22" stop-color="#c92931"/>
+    <stop offset=".7" stop-color="#8f101b"/>
+    <stop offset="1" stop-color="#4c0910"/>
+  </radialGradient>
+  <radialGradient id="goldBall" cx=".3" cy=".22" r=".8">
+    <stop offset="0" stop-color="#fff0b0"/>
+    <stop offset=".3" stop-color="#d7a747"/>
+    <stop offset="1" stop-color="#80551a"/>
+  </radialGradient>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <filter id="paperNoise">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/>
+    <feColorMatrix values="0 0 0 0 .65  0 0 0 0 .67  0 0 0 0 .67  0 0 0 .08 0"/>
+  </filter>
+  <g id="sprig">
+    <path d="M0 0 C70 40 125 82 210 132" fill="none" stroke="#173b32" stroke-width="8" stroke-linecap="round"/>
+    <g fill="url(#needle)" stroke="#12372e" stroke-width="1.2">
+      <path d="M25 14 L-5 -25 L39 2 Z"/><path d="M38 22 L12 -22 L53 12 Z"/>
+      <path d="M54 31 L33 -13 L70 23 Z"/><path d="M70 42 L53 1 L87 34 Z"/>
+      <path d="M88 54 L75 15 L104 46 Z"/><path d="M107 67 L97 29 L122 59 Z"/>
+      <path d="M126 81 L119 45 L141 74 Z"/><path d="M145 94 L140 60 L160 88 Z"/>
+      <path d="M164 107 L161 75 L179 101 Z"/><path d="M183 119 L181 91 L198 114 Z"/>
+      <path d="M30 15 L67 -9 L48 31 Z"/><path d="M51 28 L91 7 L68 45 Z"/>
+      <path d="M73 41 L112 23 L90 58 Z"/><path d="M95 54 L132 39 L112 70 Z"/>
+      <path d="M117 69 L151 56 L133 83 Z"/><path d="M139 84 L170 73 L154 98 Z"/>
+      <path d="M161 99 L189 89 L176 111 Z"/>
+    </g>
+    <g fill="#e7eeea" opacity=".8">
+      <path d="M42 20l-17-25 30 18z"/><path d="M92 54l-12-24 25 17z"/><path d="M145 91l-8-20 21 15z"/>
+    </g>
+  </g>
+  <g id="snowflake" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".88">
+    <path d="M0 -22V22M-19 -11L19 11M-19 11L19 -11"/>
+    <path d="M0 -22l-5 7m5-7l5 7M0 22l-5-7m5 7l5-7M-19-11l8 1m-8-1l4 7M19 11l-8-1m8 1l-4-7M-19 11l4-7m-4 7l8-1M19-11l-4 7m4-7l-8 1"/>
+  </g>
+</defs>
+<rect width="900" height="1600" fill="url(#paper)"/>
+<rect width="900" height="1600" fill="url(#glow)"/>
+<rect width="900" height="1600" filter="url(#paperNoise)" opacity=".22"/>
+<!-- restrained evergreen framing, kept to the outer edges -->
+<g opacity=".98">
+  <use href="#sprig" transform="translate(-18 -8) rotate(12) scale(1.38)"/>
+  <use href="#sprig" transform="translate(905 -5) scale(-1.22 1.22) rotate(9)"/>
+  <use href="#sprig" transform="translate(-15 1510) rotate(-52) scale(1.1)"/>
+  <use href="#sprig" transform="translate(910 1508) scale(-1.08 1.08) rotate(-55)"/>
+</g>
+<!-- small seasonal ornaments near the perimeter -->
+<g>
+  <path d="M108 74v30" stroke="#9e8a68" stroke-width="4"/>
+  <rect x="101" y="66" width="14" height="12" rx="3" fill="url(#goldBall)"/>
+  <circle cx="108" cy="128" r="36" fill="#6b0e19" opacity=".16" filter="url(#softShadow)"/>
+  <circle cx="108" cy="122" r="34" fill="url(#redBall)"/>
+  <path d="M92 101q-8 14-4 28" stroke="#ffd8c6" stroke-width="3" fill="none" opacity=".65"/>
+  <path d="M108 87v-8" stroke="#bca16a" stroke-width="4"/>
+  <rect x="99" y="78" width="18" height="10" rx="3" fill="url(#goldBall)"/>
+  <path d="M790 110v26" stroke="#9e8a68" stroke-width="4"/>
+  <rect x="782" y="101" width="16" height="12" rx="3" fill="url(#goldBall)"/>
+  <circle cx="790" cy="160" r="26" fill="url(#goldBall)"/>
+  <path d="M780 145q-7 12-3 22" stroke="#fff1c8" stroke-width="3" fill="none" opacity=".7"/>
+  <path d="M112 1410v24" stroke="#9e8a68" stroke-width="4"/>
+  <rect x="105" y="1402" width="14" height="11" rx="3" fill="url(#goldBall)"/>
+  <circle cx="112" cy="1455" r="29" fill="url(#redBall)"/>
+  <path d="M100 1440q-7 12-3 21" stroke="#ffd8c6" stroke-width="3" fill="none" opacity=".65"/>
+  <path d="M785 1375v25" stroke="#9e8a68" stroke-width="4"/>
+  <rect x="778" y="1367" width="14" height="11" rx="3" fill="url(#goldBall)"/>
+  <circle cx="785" cy="1420" r="31" fill="url(#redBall)"/>
+  <path d="M773 1404q-7 12-3 21" stroke="#ffd8c6" stroke-width="3" fill="none" opacity=".65"/>
+</g>
+<!-- snowflakes and soft snowfall around the perimeter -->
+<use href="#snowflake" transform="translate(190 205) scale(.75)"/>
+<use href="#snowflake" transform="translate(740 300) scale(.62)"/>
+<use href="#snowflake" transform="translate(70 520) scale(.5)"/>
+<use href="#snowflake" transform="translate(830 680) scale(.8)"/>
+<use href="#snowflake" transform="translate(135 1120) scale(.65)"/>
+<use href="#snowflake" transform="translate(760 1190) scale(.55)"/>
+<g fill="#fff" opacity=".75">
+  <circle cx="54" cy="350" r="4"/><circle cx="842" cy="430" r="5"/><circle cx="64" cy="890" r="3"/>
+  <circle cx="825" cy="980" r="4"/><circle cx="170" cy="1320" r="3"/><circle cx="730" cy="1480" r="5"/>
+  <circle cx="380" cy="95" r="3"/><circle cx="540" cy="1510" r="3"/>
+</g>
+</svg>
