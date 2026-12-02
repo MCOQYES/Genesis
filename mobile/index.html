@@ -243,7 +243,7 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
 /* RC4 — MOBILE WELCOME: portrait-first composition, no editor chrome over the artwork. */
 @media (max-width:700px) and (hover:none){
   body.welcome-mode #mobileHeader,body.welcome-mode #mobileNav{display:none!important}
-  body.welcome-mode #welcomeMessage{top:18%;max-width:90vw;white-space:normal;font-size:clamp(17px,4.4vw,23px);line-height:1.35;letter-spacing:.08em}
+  body.welcome-mode #welcomeMessage{top:25%;width:max-content;max-width:94vw;white-space:normal;font-size:clamp(13px,3.7vw,16px);line-height:1.25;letter-spacing:.045em;padding:10px 12px}
   body.welcome-mode #welcomeExplore{bottom:calc(18px + env(safe-area-inset-bottom));max-width:90vw;padding:14px 16px;font-size:clamp(13px,3.8vw,17px);white-space:normal;border-radius:12px;background:rgba(0,0,0,.42);}
   body.welcome-mode #spaceBackgroundLayer{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
 }
@@ -1027,6 +1027,11 @@ function intensityColor(col){
 
 let UNIVERSE_IMAGE_URL=null;
 
+function christmasWallpaperUrl(){
+  return window.matchMedia('(max-width:700px) and (hover:none) and (orientation:portrait)').matches
+    ? './navidadWallMobile.svg'
+    : './navidadWall.jpg';
+}
 function setUniverseMode(mode){
   universeModeInputs.forEach(r=>r.checked=(r.value===mode));
   universeColorWrap.classList.toggle('visible',mode==='color');
@@ -1042,7 +1047,7 @@ function setUniverseMode(mode){
   }else if(mode==='christmas'){
     spaceLayer.style.display='block';
     spaceLayer.style.backgroundColor='#f4f2ee';
-    spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+    spaceLayer.style.backgroundImage=`url("${christmasWallpaperUrl()}")`;
     spaceLayer.style.backgroundSize='cover';
     spaceLayer.style.backgroundPosition='center center';
     spaceLayer.style.backgroundRepeat='no-repeat';
@@ -3061,7 +3066,19 @@ shapeFile.addEventListener('change',e=>{
   else { alert(GENESIS_I18N.t('raster.unsupported')); shapeFile.value=''; }
 });
 
-q('generate').onclick=go;
+q('generate').onclick=()=>{
+  const run=go();
+  if(typeof mobileLayoutQuery!=='undefined'&&mobileLayoutQuery.matches){
+    const generationSection=q('panelSection03');
+    if(generationSection){
+      generationSection.classList.remove('is-open');
+      const heading=generationSection.querySelector('.section-heading');
+      if(heading)heading.setAttribute('aria-expanded','false');
+    }
+    if(typeof mobileCloseSheet==='function')mobileCloseSheet();
+  }
+  return run;
+};
 q('surpriseMe').onclick=surpriseMe;
 q('undoGeneration').onclick=undoGeneration;
 q('clearUniverse').onclick=clearUniverse;
@@ -3186,11 +3203,11 @@ async function startWelcomeExperience(){
   /* Seasonal welcome: use the bundled Christmas wall as the universe. */
   spaceLayer.style.display='block';
   spaceLayer.style.backgroundColor='#15100a';
-  spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+  spaceLayer.style.backgroundImage=`url("${christmasWallpaperUrl()}")`;
   setUniverseMode('color');
   universeColor.value='#15100a';
   setUniverseMode('color');
-  spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+  spaceLayer.style.backgroundImage=`url("${christmasWallpaperUrl()}")`;
   spaceLayer.style.backgroundSize='cover';
   spaceLayer.style.backgroundPosition='center';
   spaceLayer.style.backgroundRepeat='no-repeat';
