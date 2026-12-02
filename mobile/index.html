@@ -39,8 +39,8 @@ svg {
 #brandActions{margin-left:54px;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;align-items:center;justify-content:center;gap:5px 6px;flex:1 0 calc(100% - 54px);min-width:0}
 #brandActions a,#brandActions button{width:auto;margin:0;padding:5px 7px;border:1px solid #333;border-radius:7px;background:rgba(8,8,8,.72);color:#eee;text-decoration:none;font-size:9px;letter-spacing:.065em;line-height:1;cursor:pointer;white-space:nowrap}
 #brandActions button{font-weight:600}
-#brandActions button#surpriseMe{grid-column:1 / -1;grid-row:1;justify-self:center;font-size:12px!important;padding:5px 9px!important;letter-spacing:.045em;min-width:0;line-height:1.05;height:auto;min-height:0}
-#brandActions button#clearCanvasQuick{grid-column:1 / -1;grid-row:2;justify-self:center;font-size:9px!important;padding:4px 8px!important;letter-spacing:.06em;opacity:.72}
+#brandActions button#surpriseMe{grid-column:1;grid-row:1;justify-self:end;font-size:12px!important;padding:5px 9px!important;letter-spacing:.045em;min-width:0;line-height:1.05;height:auto;min-height:0}
+#brandActions button#clearCanvasQuick{grid-column:2;grid-row:1;justify-self:start;font-size:9px!important;padding:4px 8px!important;letter-spacing:.06em;opacity:.72}
 #brandActions button#clearCanvasQuick:hover{opacity:1;border-color:#805050}
 
 #brandActions a[href^="manual"]{grid-column:1;grid-row:3}
@@ -577,10 +577,10 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
 
 
 <nav id="mobileNav" aria-label="GENESIS mobile controls">
-  <button type="button" data-mobile-target="panelSection01"><span class="navGlyph">◇</span><span>FORMA</span></button>
-  <button type="button" data-mobile-target="panelSection02"><span class="navGlyph">◉</span><span>ASPECTO</span></button>
-  <button type="button" data-mobile-target="panelSection03"><span class="navGlyph">✦</span><span>GENERAR</span></button>
-  <button type="button" data-mobile-target="more"><span class="navGlyph">＋</span><span>MÁS</span></button>
+  <button type="button" data-mobile-target="panelSection01"><span class="navGlyph">◇</span><span>SHAPE</span></button>
+  <button type="button" data-mobile-target="panelSection02"><span class="navGlyph">◉</span><span>APPEARANCE</span></button>
+  <button type="button" data-mobile-target="panelSection03"><span class="navGlyph">✦</span><span>GENERATE</span></button>
+  <button type="button" data-mobile-target="more"><span class="navGlyph">＋</span><span>MORE</span></button>
 </nav>
 
 <div id="aboutOverlay" aria-hidden="true">
@@ -3243,9 +3243,16 @@ async function startWelcomeExperience(){
   /* RC4 — portrait framing: the complete composition must fit a phone without rotation. */
   const welcomePortrait=mobileLayoutQuery.matches&&window.matchMedia('(orientation: portrait)').matches;
   const welcomeScale=welcomePortrait?0.16:0.25;
+
+  /* Fade the completed large artwork out for 900ms, reframe the same
+     generated geometry, then fade it back in at the welcome resting scale. */
+  U.style.transition='opacity 900ms ease';
+  U.style.opacity='0';
+  await new Promise(r=>setTimeout(r,920));
   C.observer.value=String(-Math.log10(welcomeScale));
   resetZoomFocus();
   applyObserver();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{U.style.opacity='1';}));
   welcomeMessage.textContent='One shape. Infinite possibilities.';
   welcomeMessage.style.color='#174f35';
   welcomeMessage.style.fontWeight='600';
@@ -3269,9 +3276,9 @@ welcomeExplore.onclick=async()=>{
 
   /* Smooth hand-off: fade the large welcome artwork out, reframe the same
      generated canvas, then fade it back in at the editor's resting scale. */
-  S.style.transition='opacity 420ms ease';
+  S.style.transition='opacity 840ms ease';
   S.style.opacity='0';
-  await new Promise(r=>setTimeout(r,440));
+  await new Promise(r=>setTimeout(r,860));
 
   /* Keep the artwork framed on touch devices; desktop retains the established 0.50x view. */
   const mobileExploreScale=mobileLayoutQuery.matches?(window.matchMedia('(orientation: portrait)').matches?0.18:0.30):0.5;

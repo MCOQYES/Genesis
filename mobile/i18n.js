@@ -23,7 +23,7 @@
       'Then let it become something more.':'Y deja que se convierta en algo más.',
       'CREATED BY MCO WITH ASTER':'CREADO POR MCO CON ASTER','AN INDEPENDENT CREATIVE PROJECT':'UN PROYECTO CREATIVO INDEPENDIENTE',
       'USER MANUAL ↗':'MANUAL DE USUARIO ↗','GITHUB ↗':'GITHUB ↗','CONTACT ↗':'CONTACTO ↗',
-      'Shape':'Forma','SHAPE':'FORMA','APPEARANCE':'ASPECTO','GENERATION':'GENERACIÓN','UNIVERSE':'UNIVERSO','SUPERPOSITION':'SUPERPOSICIÓN','PERSISTENCE':'PERSISTENCIA','CREATE PRIMITIVE':'CREAR PRIMITIVA','BRING YOUR SHAPE':'TRAE TU GEOMETRÍA',
+      'Shape':'Forma','SHAPE':'FORMA','APPEARANCE':'ASPECTO','MORE':'MÁS','GENERATION':'GENERACIÓN','UNIVERSE':'UNIVERSO','SUPERPOSITION':'SUPERPOSICIÓN','PERSISTENCE':'PERSISTENCIA','CREATE PRIMITIVE':'CREAR PRIMITIVA','BRING YOUR SHAPE':'TRAE TU GEOMETRÍA',
       'Angle':'Ángulo','Points':'Puntos','Rays':'Rayos','Start':'Inicio','Middle':'Medio','End':'Final',
       'Color Mode':'Modo de color','Gradient':'Degradado','Three Colors':'Tres colores','Monochrome':'Monocromo',
       'Alternate':'Alterno','Spectrum':'Espectro','Progressive':'Progresivo','Palette Center':'Centro de paleta','Initial Scale':'Escala inicial',
