@@ -532,7 +532,7 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
     <label><input type="radio" name="universeMode" value="stars" checked> STARS</label>
     <label><input type="radio" name="universeMode" value="color"> COLOR</label>
     <label><input type="radio" name="universeMode" value="image"> IMAGE</label>
-    <label><input type="radio" name="universeMode" value="christmas"> CHRISTMAS / NAVIDAD</label>
+    <label><input type="radio" name="universeMode" value="christmas"> CHRISTMAS</label>
   </div>
   <div id="universeColorWrap">
     <input id="universeColor" type="color" value="#000000" aria-label="Background color">
@@ -3259,18 +3259,29 @@ async function startWelcomeExperience(){
   welcomeExplore.classList.add('visible');
   document.body.classList.add('welcome-explore');
 }
-welcomeExplore.onclick=()=>{
+welcomeExplore.onclick=async()=>{
   welcomeExplore.classList.remove('visible');
   welcomeSecondScene.classList.remove('visible');
   welcomeOverlay.classList.add('hidden');
   document.body.classList.remove('welcome-mode','welcome-explore');
   welcomeOverlay.setAttribute('aria-hidden','true');
   q('panel').classList.remove('hidden');
+
+  /* Smooth hand-off: fade the large welcome artwork out, reframe the same
+     generated canvas, then fade it back in at the editor's resting scale. */
+  S.style.transition='opacity 420ms ease';
+  S.style.opacity='0';
+  await new Promise(r=>setTimeout(r,440));
+
   /* Keep the artwork framed on touch devices; desktop retains the established 0.50x view. */
   const mobileExploreScale=mobileLayoutQuery.matches?(window.matchMedia('(orientation: portrait)').matches?0.18:0.30):0.5;
   C.observer.value=String(-Math.log10(mobileExploreScale));
   resetZoomFocus();
   applyObserver();
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    S.style.opacity='1';
+  }));
 };
 q('toggle').onclick=()=>q('panel').classList.toggle('hidden');
 // Mobile header + bottom-sheet navigation; desktop panel behavior remains unchanged.
