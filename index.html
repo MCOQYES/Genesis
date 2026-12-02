@@ -15,7 +15,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 #spaceBackgroundLayer{
   position:fixed;
   inset:0;
-  background:#000 url("space-background.jpg") center center / cover no-repeat;
+  background:#000 url("./space-background.jpg") center center / cover no-repeat;
   opacity:1;
   pointer-events:none;
   z-index:0;
@@ -35,13 +35,21 @@ svg {
 }
 #panel{position:fixed;top:18px;left:18px;width:min(360px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow-y:auto;padding:14px;background:rgba(8,8,8,.90);border:1px solid #333;border-radius:12px;z-index:10;backdrop-filter:blur(10px)}
 #panel.hidden{display:none}
-.brand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-#brandActions{margin-left:54px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 0 calc(100% - 54px);min-width:0}
-#brandActions a,#brandActions button{width:auto;margin:0;padding:6px 8px;border:1px solid #333;border-radius:7px;background:rgba(8,8,8,.72);color:#eee;text-decoration:none;font-size:10px;letter-spacing:.08em;line-height:1;cursor:pointer;white-space:nowrap}
+.brand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#brandActions{margin-left:54px;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;align-items:center;justify-content:center;gap:5px 6px;flex:1 0 calc(100% - 54px);min-width:0}
+#brandActions a,#brandActions button{width:auto;margin:0;padding:5px 7px;border:1px solid #333;border-radius:7px;background:rgba(8,8,8,.72);color:#eee;text-decoration:none;font-size:9px;letter-spacing:.065em;line-height:1;cursor:pointer;white-space:nowrap}
 #brandActions button{font-weight:600}
+#brandActions button#surpriseMe{grid-column:1 / -1;grid-row:1;justify-self:center;font-size:12px!important;padding:5px 9px!important;letter-spacing:.045em;min-width:0;line-height:1.05;height:auto;min-height:0}
+#brandActions button#clearCanvasQuick{grid-column:1 / -1;grid-row:2;justify-self:center;font-size:9px!important;padding:4px 8px!important;letter-spacing:.06em;opacity:.72}
+#brandActions button#clearCanvasQuick:hover{opacity:1;border-color:#805050}
+
+#brandActions a[href^="manual"]{grid-column:1;grid-row:3}
+#brandActions #aboutOpen{grid-column:2;grid-row:3}
+#brandActions #genesisLanguageWrap{grid-column:3;grid-row:3;margin:0;white-space:nowrap;min-width:0;justify-self:center;font-size:9px;gap:4px}
+#brandActions #genesisLanguage{height:26px;font-size:11px;padding:2px 4px;width:48px;min-width:48px;box-sizing:border-box}
 #brandActions a{opacity:.62}
 #brandActions a:hover,#brandActions button:hover{opacity:1;border-color:#555}
-#brandActions button .button-icon{width:12px;height:12px;flex-basis:12px}
+#brandActions button .button-icon{width:11px;height:11px;flex-basis:11px}
 button:disabled{opacity:.45;cursor:wait}
  .mark{width:44px;height:44px;flex:0 0 auto;border:1px solid #444;border-radius:9px;display:grid;place-items:center;background:rgba(8,8,8,.38);overflow:hidden}
 .genesis-mark{width:31px;height:31px;display:block;flex:0 0 auto;transform:scaleX(1.5);transform-origin:center}
@@ -50,7 +58,11 @@ button:disabled{opacity:.45;cursor:wait}
 .genesis-mark .g2{stroke-width:.9;opacity:.62}
 .genesis-mark .g3{stroke-width:.7;opacity:.38}
 h1{margin:0;font-size:21px;letter-spacing:.12em}
-.sub{font-size:11px;opacity:.58;letter-spacing:.12em}
+.brandIdentity{min-width:0}
+.sub{font-size:10px;opacity:.82;letter-spacing:.12em;margin-top:1px}
+.brandDescriptor{font-size:8px;opacity:.58;letter-spacing:.16em;margin-top:2px}
+.brandMotto{font-size:8px;opacity:.48;letter-spacing:.07em;margin-top:1px}
+
 .row{margin:11px 0}
 label{display:block;margin-bottom:5px;opacity:.74}
 .value{float:right;opacity:.72}
@@ -133,10 +145,8 @@ button:disabled,input:disabled,select:disabled{opacity:.35}
 body.warp-mode .panel,
 body.warp-mode #panel{display:none !important}
 body.warp-mode #bridgeToggle{display:block !important}
-.hint{margin-top:11px;font-size:10px;line-height:1.45;opacity:.45}
 #toggle{position:fixed;top:18px;right:18px;width:46px;height:46px;margin:0;padding:0;border-radius:10px;background:rgba(8,8,8,.78);z-index:20;font-size:20px}
 .ends{display:flex;justify-content:space-between;margin-top:3px;font-size:9px;letter-spacing:.12em;opacity:.48}
-.genesis-signature{margin-top:8px;text-align:right;font-size:9px;letter-spacing:.12em;opacity:.26}
 @media(max-width:700px){
   #panel{top:10px;left:10px;width:calc(100vw - 20px);max-height:calc(100vh - 20px);padding:12px}
   h1{font-size:18px}.row{margin:9px 0}
@@ -230,6 +240,167 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   #welcomeMessage{letter-spacing:.10em;padding:16px 18px}
   #welcomeExplore{bottom:7vh;max-width:92vw;text-align:center;white-space:normal;padding:18px 20px}
 }
+/* RC4 — MOBILE WELCOME: portrait-first composition, no editor chrome over the artwork. */
+@media (max-width:700px) and (hover:none){
+  body.welcome-mode #mobileHeader,body.welcome-mode #mobileNav{display:none!important}
+  body.welcome-mode #welcomeMessage{top:18%;max-width:90vw;white-space:normal;font-size:clamp(17px,4.4vw,23px);line-height:1.35;letter-spacing:.08em}
+  body.welcome-mode #welcomeExplore{bottom:calc(18px + env(safe-area-inset-bottom));max-width:90vw;padding:14px 16px;font-size:clamp(13px,3.8vw,17px);white-space:normal;border-radius:12px;background:rgba(0,0,0,.42);}
+  body.welcome-mode #spaceBackgroundLayer{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+}
+
+
+
+/* GENESIS 1.0 — ABOUT */
+#aboutOverlay{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);backdrop-filter:blur(14px)}
+#aboutOverlay.open{display:flex}
+#aboutDialog{position:relative;width:min(920px,calc(100vw - 48px));height:min(570px,calc(100vh - 48px));display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);overflow:hidden;background:linear-gradient(145deg,#0b0b0d,#030303 72%);border:1px solid #292929;border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.72)}
+#aboutArtwork{min-width:0;display:flex;align-items:center;justify-content:center;padding:34px;background:#000;border-right:1px solid #202020}
+#aboutArtwork img{display:block;width:100%;height:100%;max-height:490px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,255,255,.07))}
+#aboutContent{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:42px 42px 34px}
+#aboutEyebrow{font-size:9px;letter-spacing:.28em;color:#858585;margin-bottom:15px}
+#aboutTitle{margin:0;font-size:clamp(25px,3.2vw,36px);font-weight:400;letter-spacing:.20em;color:#f3f3f3}
+#aboutSubtitle{margin-top:8px;font-size:10px;letter-spacing:.24em;color:#aaa}
+#aboutRule{width:42px;height:1px;background:linear-gradient(90deg,#fff,transparent);margin:25px 0 22px}
+#aboutDescription{font-size:13px;line-height:1.8;color:#c5c5c5;margin:0;max-width:390px}
+#aboutMotto{margin-top:18px;font-size:11px;line-height:1.8;letter-spacing:.08em;color:#eee}
+#aboutCredits{margin-top:27px;font-size:10px;line-height:1.8;letter-spacing:.08em;color:#888}
+#aboutLinks{display:flex;flex-wrap:wrap;gap:17px;margin-top:23px}
+#aboutLinks a{font-size:10px;letter-spacing:.13em;color:#d2d2d2;text-decoration:none;border-bottom:1px solid #555;padding-bottom:4px;transition:color .2s,border-color .2s}
+#aboutLinks a:hover{color:#fff;border-color:#fff}
+#aboutCopyright{margin-top:22px;font-size:9px;line-height:1.6;color:#555;letter-spacing:.06em}
+#aboutClose{position:absolute;top:14px;right:14px;width:34px;height:34px;margin:0;padding:0;border:1px solid #333;border-radius:50%;background:rgba(0,0,0,.55);color:#ddd;font-size:19px;font-weight:300;line-height:1;cursor:pointer;z-index:2}
+#aboutClose:hover{border-color:#888;color:#fff}
+#aboutOpen{font-weight:500}
+@media(max-width:700px){
+ #aboutOverlay{padding:10px}
+ #aboutDialog{width:calc(100vw - 20px);height:calc(100vh - 20px);max-height:760px;grid-template-columns:1fr;grid-template-rows:minmax(180px,37%) 1fr;overflow-y:auto}
+ #aboutArtwork{padding:14px 22px;border-right:0;border-bottom:1px solid #202020}
+ #aboutArtwork img{max-height:100%;width:auto;max-width:100%}
+ #aboutContent{padding:22px 25px 24px;justify-content:flex-start}
+ #aboutEyebrow{margin-bottom:8px}
+ #aboutRule{margin:14px 0 12px}
+ #aboutDescription{font-size:12px;line-height:1.65}
+ #aboutMotto{margin-top:10px}
+ #aboutCredits{margin-top:14px}
+ #aboutLinks{margin-top:14px}
+ #aboutCopyright{margin-top:12px}
+}
+
+
+/* GENESIS 1.0 — desktop Bridge refinement */
+#panel{width:min(320px,calc(100vw - 36px));padding:12px}
+#panel label{font-size:14px;line-height:1.25}
+#panel .value{font-size:12px}
+#panel select{font-size:14px;height:29px}
+#panel button:not(#reset):not(#aboutOpen){font-size:14px}
+#panel button#primitiveEditorButton,#panel button#importShapeButton{font-size:13px!important;padding:7px 8px!important;gap:5px;line-height:1.15}
+#panel button#primitiveEditorButton,#panel button#importShapeButton{
+  font-size:12px!important;
+  padding:5px 7px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin-top:5px!important;
+  line-height:1!important;
+  gap:5px!important;
+}
+#panel button#primitiveEditorButton .button-icon,
+#panel button#importShapeButton .button-icon{
+  width:12px!important;
+  height:12px!important;
+  flex-basis:12px!important;
+}
+#panel .row{margin:9px 0}
+#panel .color-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0}
+#panel .color-row.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#panel .color-cell{min-width:0}
+#panel .color-cell label{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;margin-bottom:4px;font-size:11px;line-height:1.15;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+#panel .color-cell label .value{float:none;font-size:9px;letter-spacing:0;text-transform:none;opacity:.48;white-space:nowrap}
+#panel .color-cell input[type=color]{width:100%;height:29px;padding:3px;display:block}
+#panel .color-cell{overflow:hidden}
+.panel-section{margin:9px 0 0;border:1px solid rgba(255,255,255,.105);border-radius:8px;background:rgba(255,255,255,.018);overflow:hidden}
+.section-heading{width:100%;margin:0;padding:11px 10px;background:rgba(255,255,255,.065);border:0;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:12px!important;font-weight:650;letter-spacing:.12em;color:#eee;cursor:pointer}
+.section-heading:hover{background:rgba(255,255,255,.055)}
+.section-heading-main{display:flex;align-items:center;gap:9px}
+.section-index{font-size:10px;font-weight:700;letter-spacing:.08em;color:#aaa;font-variant-numeric:tabular-nums}
+.section-chevron{width:8px;height:8px;border-right:2px solid #aaa;border-bottom:2px solid #aaa;transform:rotate(45deg);transition:transform .16s ease;margin:0 3px 3px 0}
+.panel-section.is-open .section-chevron{transform:rotate(225deg);margin-top:5px}
+.section-content{display:none;padding:2px 10px 10px;border-top:1px solid rgba(255,255,255,.07)}
+.panel-section.is-open .section-content{display:block}
+.panel-section .row:first-child{margin-top:8px}
+#panel .superposition-title,#panel .persistence-title,#panel #universeTitle{margin-top:4px}
+#panel .superposition-title{font-size:10px}
+#panel #universeChoices{font-size:11px;gap:10px}
+#panel #universeChoices label{font-size:11px}
+#panel #superpositionToggle,#panel #warpToggle{font-size:12px}
+#panel .ends{font-size:8px}
+#panel #reset{font-size:10px!important}
+
+/* Keep 320px on desktop even at browser zoom; touch-first mobile keeps the wider panel. */
+@media (hover:hover) and (pointer:fine){#panel{width:min(320px,calc(100vw - 36px))}}
+@media (max-width:700px) and (hover:none){#panel{width:calc(100vw - 20px)}}
+
+
+/* GENESIS 1.0.1 RC1 — MOBILE SHELL */
+#mobileSheetHeader,#mobileNav,#mobileHeader{display:none}
+#mobileHeader{position:fixed;top:0;left:0;right:0;z-index:25;padding:8px 10px 6px;background:linear-gradient(to bottom,rgba(5,5,5,.94),rgba(5,5,5,.72));border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+#mobileHeader .brand{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:6px 9px;margin:0;position:relative}
+#mobileHeader .mark{width:36px;height:36px;border-radius:8px;grid-column:1;grid-row:1}
+#mobileHeader .genesis-mark{width:26px;height:26px}
+#mobileHeader .brandIdentity{grid-column:2;grid-row:1;min-width:0;padding-right:42px}
+#mobileHeader h1{font-size:17px;letter-spacing:.11em;line-height:1.05}
+#mobileHeader .sub{font-size:8px;letter-spacing:.08em;margin-top:3px}
+#mobileHeader .brandDescriptor,#mobileHeader .brandMotto{display:none}
+#mobileHeader #brandActions{grid-column:1 / -1;grid-row:2;margin:0;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;gap:5px 6px;justify-content:center;align-items:center;flex:initial;width:100%}
+#mobileHeader #brandActions button#surpriseMe{grid-column:1;grid-row:1;justify-self:end;min-height:30px;font-size:11px!important;padding:5px 10px!important}
+#mobileHeader #brandActions button#clearCanvasQuick{grid-column:2;grid-row:1;justify-self:start;font-size:9px!important;padding:4px 8px!important;letter-spacing:.06em;opacity:.72}
+#mobileHeader #brandActions a[href^="manual"]{grid-column:1;grid-row:2}
+#mobileHeader #brandActions #aboutOpen{grid-column:2;grid-row:2}
+#mobileHeader #brandActions #genesisLanguageWrap{grid-column:3;grid-row:2;justify-self:center}
+#mobilePanelToggle{position:absolute;right:10px;top:8px;width:36px;height:36px;min-height:36px;margin:0;padding:0;border:1px solid #444;border-radius:9px;background:rgba(10,10,10,.88);color:#eee;font-size:18px;font-weight:500;z-index:2}
+
+@media (max-width:700px) and (hover:none){
+  html,body{height:100%;height:100dvh}
+  #panel{position:fixed;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));left:10px;width:calc(100vw - 20px);max-height:min(72dvh,680px);padding:12px 12px 16px;border-radius:16px 16px 12px 12px;transform:translateY(calc(100% + 90px));opacity:0;visibility:hidden;transition:transform .24s ease,opacity .2s ease,visibility .24s;overflow-y:auto;overscroll-behavior:contain;z-index:30}
+  #panel.mobile-open{transform:translateY(0);opacity:1;visibility:visible}
+  #panel.hidden{display:block}
+  #toggle{display:none}
+  #mobileHeader{display:block}
+  #panel .brand{display:none}
+  #mobileSheetHeader{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;padding:2px 2px 9px;border-bottom:1px solid #292929}
+  #mobileSheetTitle{font-size:11px;letter-spacing:.16em;font-weight:650;opacity:.82}
+  #mobileSheetClose{width:32px;height:32px;margin:0;padding:0;border-radius:8px;font-size:22px;line-height:1;background:#151515;border-color:#333}
+  #panel .brand{display:none}
+  #panel .panel-section{display:none}
+  #panel .panel-section.mobile-visible{display:block}
+  #panel .section-heading{min-height:42px;padding:11px 9px;font-size:12px!important}
+  #panel .section-content{padding:7px 9px 12px}
+  #panel label{font-size:13px;line-height:1.3}
+  #panel .row{margin:12px 0}
+  #panel input[type=range]{height:28px;touch-action:pan-x}
+  #panel input[type=checkbox],#panel input[type=radio]{width:20px;height:20px;flex:0 0 auto}
+  #panel select{height:40px;font-size:16px}
+  #panel button:not(#reset):not(#aboutOpen){min-height:42px;font-size:13px}
+  #panel button#primitiveEditorButton,#panel button#importShapeButton{min-height:42px!important;height:42px!important;font-size:12px!important}
+  #panel .color-cell input[type=color]{height:40px}
+  #panel .color-cell label{font-size:10px}
+  #panel .ends{font-size:9px}
+  #mobileNav{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:58px;padding:5px;background:rgba(8,8,8,.94);border:1px solid #333;border-radius:15px;z-index:40;backdrop-filter:blur(12px)}
+  #mobileNav button{min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:4px 2px;border:1px solid transparent;border-radius:10px;background:transparent;font-size:9px!important;letter-spacing:.05em;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#aaa}
+  #mobileNav button .navGlyph{font-size:17px;line-height:1;font-weight:400}
+  #mobileNav button.active{color:#fff;background:#1a1a1a;border-color:#454545}
+  #mobileNav button:active{background:#242424}
+  body.mobile-sheet-open #mobileNav{border-color:#444}
+  body.mobile-sheet-open #mobileNav button.active{color:#fff}
+  #aboutDialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+  #primitiveEditorOverlay{padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));align-items:center}
+  #primitiveEditor{width:100%;max-height:calc(100dvh - 16px);padding:12px}
+  #primitiveEditorHint{font-size:11px;line-height:1.45}
+  .primitive-editor-actions button{min-height:44px}
+}
+@media (max-width:700px) and (hover:none) and (orientation:landscape){
+  #panel{max-height:78dvh;bottom:calc(62px + env(safe-area-inset-bottom))}
+  #mobileNav{height:52px}
+}
 
 </style>
 
@@ -244,16 +415,18 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
 <body>
 <div id="spaceBackgroundLayer" aria-hidden="true"></div>
 <div id="welcomeOverlay" aria-hidden="true">
-  <img id="welcomeSecondScene" alt="GENESIS — second act composition" src="fondoAster.jpg">
+  <img id="welcomeSecondScene" alt="GENESIS — second act composition" src="./fondoAster.jpg">
   <div id="welcomeMessage">Starting Génesis…</div>
   <button id="welcomeExplore" type="button">Explore &amp; Create your own Genesis <span class="welcomeArrow">→</span></button>
 </div>
 <svg id="canvas" viewBox="-500 -500 1000 1000"><g id="universe"></g><g id="warpUniverse" opacity="0"></g></svg>
+<header id="mobileHeader" aria-label="GENESIS mobile header"><button id="mobilePanelToggle" type="button" title="Panel · P" aria-label="Toggle controls">P</button></header>
 <button id="bridgeToggle" aria-label="Show panel controls" title="Panel · P">P</button>
 
 <button id="toggle" title="Panel · P" aria-label="Toggle panel">P</button>
 
 <div id="panel">
+  <div id="mobileSheetHeader"><span id="mobileSheetTitle">GENESIS CONTROLS</span><button id="mobileSheetClose" type="button" aria-label="Close controls">×</button></div>
   <div class="brand">
     <div class="mark" aria-label="GENESIS Mark" title="GENESIS Mark">
       <svg class="genesis-mark" viewBox="-24 -24 48 48" aria-hidden="true">
@@ -262,13 +435,18 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
         <polygon class="g3" points="0,-11.2 6.59,-3.46 4.26,9.06 -4.26,9.06 -6.59,-3.46" transform="rotate(14.4)"/>
       </svg>
     </div>
-    <div><h1>GENESIS 0.9</h1><div class="sub">BRING YOUR SHAPE</div></div>
+    <div class="brandIdentity"><h1>GENESIS 1.0</h1><div class="sub">FROM GEOMETRY TO ART</div><div class="brandDescriptor">A GENERATIVE ART ENGINE</div><div class="brandMotto">One shape. Infinite possibilities.</div></div>
     <div id="brandActions">
       <button id="surpriseMe" title="Let GENESIS choose a controlled random configuration."><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4h2.5l5 8H14"/><path d="M4 12h2.5l1.6-2.55"/><path d="M11 4h3"/><path d="M12 2.5L14 4l-2 1.5"/><path d="M12 10.5L14 12l-2 1.5"/></svg>SURPRISE ME</button>
+      <button id="clearCanvasQuick" type="button" title="Clear the current canvas and start fresh">CLEAR CANVAS</button>
       <a href="manual.html" target="_blank" rel="noopener" title="Help · H">HELP · H</a>
+      <button id="aboutOpen" type="button" title="About GENESIS">ABOUT</button>
     </div>
   </div>
 
+<section class="panel-section is-open" id="panelSection01">
+  <button class="section-heading" type="button" aria-expanded="true" aria-controls="panelSection01-content"><span class="section-heading-main"><span class="section-index">01</span><span>SHAPE</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection01-content">
   <div class="row"><label>Shape</label>
     <select id="shape">
       <option>Triangle</option><option>Square</option><option>Pentagon</option>
@@ -293,7 +471,12 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   <div class="row" id="radialRaysRow"><label>Rays <span id="rrv" class="value"></span></label>
     <input id="radialRays" type="range" min="3" max="72" step="1" value="12">
   </div>
+  </div>
+</section>
 
+<section class="panel-section is-open" id="panelSection02">
+  <button class="section-heading" type="button" aria-expanded="true" aria-controls="panelSection02-content"><span class="section-heading-main"><span class="section-index">02</span><span>APPEARANCE</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection02-content">
   <div class="color-row" id="colorRow">
     <div class="color-cell" id="startCell"><label id="startLabel">Start <span id="sv" class="value"></span></label><input id="start" type="color" value="#ffdc00"></div>
     <div class="color-cell" id="middleCell" style="display:none"><label>Middle <span id="bv" class="value"></span></label><input id="middle" type="color" value="#00aaff"></div>
@@ -305,13 +488,18 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   <label id="monochromeProgressiveToggle" title="Progress from white toward the selected monochrome color." style="display:none;align-items:center;gap:8px;margin-top:-5px;font-size:13px;opacity:.75"><input type="checkbox" id="monochromeProgressive"> Progressive</label>
   <div class="row" id="paletteCenterRow"><label>Palette Center <span id="cv" class="value"></span></label><input id="center" type="range" min=".05" max=".95" step=".01" value=".50"></div>
   <div class="row"><label>Initial Scale <span id="iv" class="value"></span></label><input id="initial" type="range" min=".1" max="100" step=".1" value="25"></div>
-  <div class="row"><label>Scale Factor <span id="fv" class="value"></span></label><input id="factor" type="range" min="1.001" max="1.5" step=".001" value="1.1"></div>
+  <div class="row"><label>Scale Factor <span id="fv" class="value"></span></label><input id="factor" type="range" min="1.001" max="2.0" step=".001" value="1.1"></div>
   <div class="row"><label>Rotation <span id="av" class="value"></span></label><input id="angle" type="range" min="0" max="180" step=".5" value="3"></div>
-  <div class="row"><label>Line Width <span id="lv" class="value"></span></label><input id="line" type="range" min=".05" max="10" step=".01" value="4.00"></div>
+  <div class="row"><label>Line Width <span id="lv" class="value"></span></label><input id="line" type="range" min=".05" max="20" step=".01" value="4.00"></div>
   <div class="row" id="strokeRow"><label>Stroke</label><select id="stroke"><option value="Solid" selected>Solid</option><option value="Dashed">Dashed</option><option value="Dotted">Dotted</select></div>
   <label id="strokeProportionalToggle" title="When enabled, dash and dot spacing scales with each Genesis generation." style="display:none;align-items:center;gap:8px;margin-top:-5px;font-size:13px;opacity:.75"><input type="checkbox" id="strokeProportional"> Proportional</label>
   <div class="row"><label>Intensity <span id="tv" class="value"></span></label><input id="intensity" type="range" min="25" max="200" step="1" value="100"></div>
+  </div>
+</section>
 
+<section class="panel-section is-open" id="panelSection03">
+  <button class="section-heading" type="button" aria-expanded="true" aria-controls="panelSection03-content"><span class="section-heading-main"><span class="section-index">03</span><span>GENERATION</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection03-content">
   <div class="row"><label>Mode</label>
     <select id="mode"><option value="Static">Static</option><option value="Forward" selected>Forward</option><option value="Repeat">Repeat</option><option value="Breath">Breath</option></select>
   </div>
@@ -334,11 +522,17 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   <div class="presentation-row">
     <label id="warpToggle"><input type="checkbox" id="warpColors" checked> Genesis colors in WARP</label>
   </div>
+  </div>
+</section>
+<section class="panel-section" id="panelSection04">
+  <button class="section-heading" type="button" aria-expanded="false" aria-controls="panelSection04-content"><span class="section-heading-main"><span class="section-index">04</span><span>UNIVERSE</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection04-content">
   <div id="universeTitle">YOUR UNIVERSE</div>
   <div id="universeChoices" role="radiogroup" aria-label="Background">
     <label><input type="radio" name="universeMode" value="stars" checked> STARS</label>
     <label><input type="radio" name="universeMode" value="color"> COLOR</label>
     <label><input type="radio" name="universeMode" value="image"> IMAGE</label>
+    <label><input type="radio" name="universeMode" value="christmas"> CHRISTMAS / NAVIDAD</label>
   </div>
   <div id="universeColorWrap">
     <input id="universeColor" type="color" value="#000000" aria-label="Background color">
@@ -348,6 +542,11 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
     <span id="universeImageName"></span>
     <input id="universeImageFile" type="file" accept="image/*" hidden>
   </div>
+  </div>
+</section>
+<section class="panel-section" id="panelSection05">
+  <button class="section-heading" type="button" aria-expanded="false" aria-controls="panelSection05-content"><span class="section-heading-main"><span class="section-index">05</span><span>SUPERPOSITION</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection05-content">
   <div class="superposition-title">
     <span class="superposition-name"><svg class="superposition-glyph" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.25"></circle><circle cx="10" cy="8" r="4.25"></circle></svg>SUPERPOSITION</span>
     <span id="layerCount" aria-live="polite">LAYERS 0</span>
@@ -357,7 +556,12 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
     <button id="undoGeneration"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h6.5A3.5 3.5 0 1 1 6 9H4.5"/><path d="M3 2.8v2.7h2.7"/></svg>UNDO</button>
     <button id="clearUniverse"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M5 6v6.5M8 6v6.5M11 6v6.5M4 4l.7 10h6.6L12 4"/></svg>CLEAR</button>
   </div>
+  </div>
+</section>
 
+<section class="panel-section" id="panelSection06">
+  <button class="section-heading" type="button" aria-expanded="false" aria-controls="panelSection06-content"><span class="section-heading-main"><span class="section-index">06</span><span>PERSISTENCE</span></span><span class="section-chevron" aria-hidden="true"></span></button>
+  <div class="section-content" id="panelSection06-content">
   <div class="persistence-title">PERSISTENCE</div>
   <div class="control-grid">
     <button id="exportConfig"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="8" height="12" rx="1"/><path d="M6 8h7M10.5 5.5L13 8l-2.5 2.5"/></svg>EXPORT CONFIG</button>
@@ -366,11 +570,39 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   <input id="configFile" type="file" accept="application/json,.json" hidden>
   <button id="exportImage"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="9" height="10" rx="1"/><circle cx="5" cy="6" r="1"/><path d="M3.5 11l2.5-2.5 2 2L9.5 9l1.5 2M12 5v7M9.5 9.5L12 12l2.5-2.5"/></svg>EXPORT IMAGE</button>
   <button id="reset"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5.5A5.5 5.5 0 1 0 14 8"/><path d="M13 2.5v3h-3"/></svg>RESET</button>
-
-  <div class="hint">
-    GENESIS 0.9 — BRING YOUR SHAPE. SVG + raster import / ImageTracerJS vectorization / geometry interpretation / Custom Primitive. USE ME BABY / YOUR UNIVERSE. Define one or more 2D paths in the canonical normalized space [-1,+1] × [-1,+1] using LINE segments and simple ARC segments. ARC is defined by three clicks: CENTER → START → END. Paths may remain open or be closed. A discreet grid helps placement; select a path to remove it individually. CREATE PRIMITIVE builds a Custom Primitive that persists locally in this browser and can also be included in exported configurations. Rulers and live X/Y coordinates improve placement without changing the canonical geometry model. Existing points have generous precision targets: click a point to connect to it, or drag it to move it. The existing generation, Superposition, persistence, image export and WARP workflow remain intact. GePaRaHe: G Generate · P Panel · R Randomize · H Help.
   </div>
-  <div class="genesis-signature">MCO · ASTER · © 2026 MASTRO Inc.</div>
+</section>
+
+</div>
+
+
+<nav id="mobileNav" aria-label="GENESIS mobile controls">
+  <button type="button" data-mobile-target="panelSection01"><span class="navGlyph">◇</span><span>FORMA</span></button>
+  <button type="button" data-mobile-target="panelSection02"><span class="navGlyph">◉</span><span>ASPECTO</span></button>
+  <button type="button" data-mobile-target="panelSection03"><span class="navGlyph">✦</span><span>GENERAR</span></button>
+  <button type="button" data-mobile-target="more"><span class="navGlyph">＋</span><span>MÁS</span></button>
+</nav>
+
+<div id="aboutOverlay" aria-hidden="true">
+  <section id="aboutDialog" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button id="aboutClose" type="button" aria-label="Close About">×</button>
+    <div id="aboutArtwork"><img src="potentialAbout2.jpg" alt="GENESIS — multicolour generative flower composition"></div>
+    <div id="aboutContent">
+      <div id="aboutEyebrow">GENESIS 1.0 · A GENERATIVE ART ENGINE</div>
+      <h2 id="aboutTitle">GENESIS</h2>
+      <div id="aboutSubtitle">FROM GEOMETRY TO ART</div>
+      <div id="aboutRule"></div>
+      <p id="aboutDescription">GENESIS transforms geometry into evolving visual compositions. Through repetition, scale, rotation and colour, simple forms become unexpected structures — each generation opening a new possibility.</p>
+      <div id="aboutMotto">One shape. Infinite possibilities.</div>
+      <div id="aboutCredits">CREATED BY MCO WITH ASTER<br>AN INDEPENDENT CREATIVE PROJECT</div>
+      <nav id="aboutLinks" aria-label="GENESIS links">
+        <a href="manual.html" target="_blank" rel="noopener">USER MANUAL ↗</a>
+        <a href="https://github.com/mcoqyes/Genesis" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="mailto:GenesisArt@proton.me">CONTACT ↗</a>
+      </nav>
+      <div id="aboutCopyright">© 2026 MASTRO Inc. All rights reserved.</div>
+    </div>
+  </section>
 </div>
 
 <div id="primitiveEditorOverlay" aria-hidden="true">
@@ -802,11 +1034,18 @@ function setUniverseMode(mode){
   if(mode==='stars'){
     spaceLayer.style.display='block';
     spaceLayer.style.backgroundColor='#000';
-    spaceLayer.style.backgroundImage='url("space-background.jpg")';
+    spaceLayer.style.backgroundImage='url("./space-background.jpg")';
   }else if(mode==='color'){
     spaceLayer.style.display='block';
     spaceLayer.style.backgroundImage='none';
     spaceLayer.style.backgroundColor=universeColor.value;
+  }else if(mode==='christmas'){
+    spaceLayer.style.display='block';
+    spaceLayer.style.backgroundColor='#f4f2ee';
+    spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+    spaceLayer.style.backgroundSize='cover';
+    spaceLayer.style.backgroundPosition='center center';
+    spaceLayer.style.backgroundRepeat='no-repeat';
   }else{
     spaceLayer.style.display=UNIVERSE_IMAGE_URL?'block':'none';
     spaceLayer.style.backgroundImage=UNIVERSE_IMAGE_URL?`url("${UNIVERSE_IMAGE_URL}")`:'none';
@@ -2584,8 +2823,13 @@ function labels(){
 
 function toggleBridgeOrPanel(){
   if(document.body.classList.contains('warp-mode')){
-    // First G after entering WARP must restore the bridge immediately.
+    // First P after entering WARP restores the bridge immediately.
     setBridgeHidden(false);
+    return;
+  }
+  if(typeof mobileLayoutQuery!=='undefined'&&mobileLayoutQuery.matches){
+    if(mobilePanel.classList.contains('mobile-open'))mobileCloseSheet();
+    else mobileOpenTarget(lastMobileTarget);
     return;
   }
   q('panel').classList.toggle('hidden');
@@ -2612,7 +2856,7 @@ document.addEventListener('keydown', e=>{
   const tag=(e.target.tagName||'').toLowerCase();
   if(tag==='input'||tag==='select'||tag==='textarea'||e.target.isContentEditable)return;
   if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(primitiveEditorOverlay.classList.contains('open'))return;
+  if(primitiveEditorOverlay.classList.contains('open')||aboutOverlay.classList.contains('open'))return;
   if(key==='g'){
     if(!TRAVELLING&&!ACTIVE){go();e.preventDefault();}
   }else if(key==='p'){
@@ -2736,8 +2980,8 @@ function loadImageTracer(){
     IMAGETRACER_MODULE_PROMISE=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js';
-      script.onload=()=>window.ImageTracer?resolve(window.ImageTracer):reject(new Error('ImageTracerJS loaded but did not expose ImageTracer.'));
-      script.onerror=()=>reject(new Error('ImageTracerJS could not be loaded.'));
+      script.onload=()=>window.ImageTracer?resolve(window.ImageTracer):reject(new Error(GENESIS_I18N.t('raster.loadError')));
+      script.onerror=()=>reject(new Error(GENESIS_I18N.t('raster.networkError')));
       document.head.appendChild(script);
     });
   }
@@ -2747,7 +2991,7 @@ function loadImageElement(file){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file),img=new Image();
     img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
-    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Image could not be decoded.'));};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(GENESIS_I18N.t('raster.decodeError')));};
     img.src=url;
   });
 }
@@ -2792,12 +3036,18 @@ async function importRasterFile(file){
       blurdelta:20
     });
     const result=importSvgText(svg,file.name+' · ImageTracerJS');
-    const info=[result.removedBackground?`${result.removedBackground} background subpath${result.removedBackground===1?'':'s'} ignored.`:'',result.removedFrames?`${result.removedFrames} background frame${result.removedFrames===1?'':'s'} removed.`:'',result.removedDegenerate?`${result.removedDegenerate} degenerate subpath${result.removedDegenerate===1?'':'s'} ignored.`:'',result.cleanedPoints?`${result.cleanedPoints} repeated point${result.cleanedPoints===1?'':'s'} cleaned.`:''].filter(Boolean).join('\n');
-    alert(`GENESIS traced ${file.name} with ImageTracerJS.\n\n${result.paths} path${result.paths===1?'':'s'} imported as Custom Primitive.${info?'\n\n'+info:''}`);
+    const t=GENESIS_I18N.t;
+    const info=[
+      result.removedBackground?t('raster.background',{count:result.removedBackground}):'',
+      result.removedFrames?t('raster.frames',{count:result.removedFrames}):'',
+      result.removedDegenerate?t('raster.degenerate',{count:result.removedDegenerate}):'',
+      result.cleanedPoints?t('raster.cleaned',{count:result.cleanedPoints}):''
+    ].filter(Boolean).join('\n');
+    alert(t('raster.success',{file:file.name,count:result.paths,paths:t(result.paths===1?'raster.path':'raster.paths'),details:info?'\n\n'+info:''}));
     go();
   }catch(err){
     console.error('GENESIS raster import failed.',err);
-    alert(`IMAGE could not be imported.\n\n${err.message}\n\nRaster import uses ImageTracerJS in the browser and requires an internet connection to load the tracing engine the first time.`);
+    alert(GENESIS_I18N.t('raster.error',{message:err.message}));
   }finally{
     button.disabled=false;shapeFile.value='';
   }
@@ -2808,7 +3058,7 @@ shapeFile.addEventListener('change',e=>{
   const name=(file.name||'').toLowerCase();
   if(file.type==='image/svg+xml'||name.endsWith('.svg')) importSvgFile(file);
   else if(file.type==='image/png'||file.type==='image/jpeg'||/\.(png|jpe?g)$/.test(name)) importRasterFile(file);
-  else { alert('BRING YOUR SHAPE supports SVG, PNG and JPG files.'); shapeFile.value=''; }
+  else { alert(GENESIS_I18N.t('raster.unsupported')); shapeFile.value=''; }
 });
 
 q('generate').onclick=go;
@@ -2866,7 +3116,8 @@ q('reset').onclick=()=>{
   GENERATION_HISTORY=[];
   updateLayerCount();
 
-  applyGenesisWelcomeDefaults();
+
+applyGenesisWelcomeDefaults();
   clearPersistedCustomPrimitive();
   saveCustomPrimitive();
   C.observer.value='0';
@@ -2879,6 +3130,39 @@ q('reset').onclick=()=>{
   setActive(false);
   go();
 };
+
+// GENESIS 1.0 — ABOUT window. Register at startup, independently of RESET.
+const aboutOverlay=q('aboutOverlay');
+function openAbout(){
+  if(primitiveEditorOverlay.classList.contains('open'))return;
+  aboutOverlay.classList.add('open');
+  aboutOverlay.setAttribute('aria-hidden','false');
+  q('aboutClose').focus();
+}
+function closeAbout(){
+  aboutOverlay.classList.remove('open');
+  aboutOverlay.setAttribute('aria-hidden','true');
+  q('aboutOpen').focus();
+}
+q('aboutOpen').addEventListener('click',openAbout);
+
+// GENESIS 1.0 — Bridge sections: one level, independently collapsible.
+document.querySelectorAll('.panel-section > .section-heading').forEach(heading=>{
+  heading.addEventListener('click',()=>{
+    const section=heading.closest('.panel-section');
+    const open=!section.classList.contains('is-open');
+    section.classList.toggle('is-open',open);
+    heading.setAttribute('aria-expanded',String(open));
+  });
+});
+q('aboutClose').addEventListener('click',closeAbout);
+aboutOverlay.addEventListener('click',e=>{if(e.target===aboutOverlay)closeAbout();});
+document.addEventListener('keydown',e=>{
+  if(!aboutOverlay.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();closeAbout();}
+});
+
+q('clearCanvasQuick').addEventListener('click',()=>{abortTravel();RUN++;COMPLETE=false;LAST_FRAMES=[];clear();clearWarp();GENERATION_HISTORY=[];updateLayerCount();q('accumulate').checked=false;labels();});
 
 const welcomeOverlay=q('welcomeOverlay');
 const welcomeMessage=q('welcomeMessage');
@@ -2894,39 +3178,70 @@ async function startWelcomeExperience(){
   welcomeSetMode(true);
   welcomeOverlay.classList.remove('hidden');
   welcomeOverlay.setAttribute('aria-hidden','false');
+  welcomeMessage.textContent='Starting Genesis…';
   welcomeMessage.classList.remove('visible');
   welcomeExplore.classList.remove('visible');
   welcomeSecondScene.classList.remove('visible');
-  applyGenesisInitialExperience();
-  await new Promise(r=>setTimeout(r,120));
+
+  /* Seasonal welcome: use the bundled Christmas wall as the universe. */
+  spaceLayer.style.display='block';
+  spaceLayer.style.backgroundColor='#15100a';
+  spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+  setUniverseMode('color');
+  universeColor.value='#15100a';
+  setUniverseMode('color');
+  spaceLayer.style.backgroundImage='url("./navidadWall.jpg")';
+  spaceLayer.style.backgroundSize='cover';
+  spaceLayer.style.backgroundPosition='center';
+  spaceLayer.style.backgroundRepeat='no-repeat';
+
+  q('accumulate').checked=true;
+  warpColors.checked=true;
+  welcomeMessage.style.color='#6f1119';
+  welcomeMessage.style.textShadow='0 1px 5px rgba(255,245,220,.75)';
+  await new Promise(r=>setTimeout(r,180));
   welcomeMessage.classList.add('visible');
-  await new Promise(r=>setTimeout(r,2400));
+  await new Promise(r=>setTimeout(r,2800));
   welcomeMessage.classList.remove('visible');
-  await new Promise(r=>setTimeout(r,350));
+  await new Promise(r=>setTimeout(r,450));
 
-  /* Stars fade away before the opening geometry begins. */
-  document.body.classList.add('opening-stars-fade');
-  await new Promise(r=>setTimeout(r,1050));
-  setUniverseMode('color');
-  universeColor.value='#000000';
-  setUniverseMode('color');
-  document.body.classList.remove('opening-stars-fade');
-
-  /* The official 0.9 Custom Primitive becomes the opening Genesis scene,
-     using its own configured 50 ms cadence. */
+  /* Act I — generate the seven-point golden star with native GENESIS geometry. */
+  const christmasStar={"shape":"Star","points":7,"radialRays":16,"start":"#c48208","middle":"#e9b116","end":"#f9e895","colorMode":"Three","monochromeProgressive":true,"paletteCenter":0.78,"initialScale":62.6,"scaleFactor":1.026,"rotation":0,"lineWidth":7.36,"stroke":"Solid","strokeProportional":true,"intensity":100,"mode":"Forward","delay":25,"geometryAngle":108};
+  setGenerationControls(christmasStar);
+  C.mode.value='Forward';
+  C.delay.value='25';
+  q('accumulate').checked=false;
   await go();
   labels();
 
-  /* Second act: restore the authored two-layer composition as a still.
-     It is intentionally not re-generated: the original artwork is a
-     superposition of two completed layers, not a single runnable recipe. */
-  await new Promise(r=>setTimeout(r,700));
-  welcomeSecondScene.classList.add('visible');
-  await new Promise(r=>setTimeout(r,1450));
+  /* Act II — draw the imported vector lettering over the completed star. */
+  await new Promise(r=>setTimeout(r,650));
+  setCustomPrimitive({"paths":[{"closed":true,"points":[[-0.6903409090909091,0.1690340909090909],[-0.6534090909090909,0.1690340909090909],[-0.625,0.16335227272727273],[-0.6022727272727273,0.15482954545454547],[-0.5809659090909091,0.14204545454545456],[-0.5610795454545455,0.125],[-0.5568181818181819,0.11931818181818182],[-0.5582386363636364,0.11221590909090909],[-0.5880681818181819,0.08238636363636363],[-0.5951704545454546,0.08096590909090909],[-0.609375,0.09375],[-0.6278409090909091,0.10511363636363637],[-0.6477272727272727,0.11221590909090909],[-0.6661931818181819,0.11505681818181819],[-0.6903409090909091,0.11363636363636365],[-0.7102272727272727,0.10795454545454546],[-0.7315340909090909,0.09659090909090909],[-0.7485795454545455,0.08096590909090909],[-0.7613636363636364,0.061079545454545456],[-0.7684659090909091,0.04261363636363637],[-0.7741477272727273,0.018465909090909092],[-0.7741477272727273,-0.019886363636363636],[-0.7698863636363636,-0.041193181818181816],[-0.7627840909090909,-0.061079545454545456],[-0.75,-0.08096590909090909],[-0.734375,-0.09659090909090909],[-0.7144886363636364,-0.10795454545454546],[-0.7002840909090909,-0.11363636363636365],[-0.6860795454545455,-0.11647727272727273],[-0.6605113636363636,-0.11647727272727273],[-0.640625,-0.11221590909090909],[-0.6178977272727273,-0.10085227272727273],[-0.6022727272727273,-0.08664772727272728],[-0.5894886363636364,-0.06676136363636363],[-0.5823863636363636,-0.045454545454545456],[-0.5795454545454546,-0.03125],[-0.6747159090909091,-0.03125],[-0.6761363636363636,-0.02840909090909091],[-0.6761363636363636,0.015625],[-0.671875,0.019886363636363636],[-0.53125,0.019886363636363636],[-0.5255681818181819,0.018465909090909092],[-0.5241477272727273,0.015625],[-0.5227272727272727,-0.018465909090909092],[-0.5255681818181819,-0.046875],[-0.5326704545454546,-0.07386363636363637],[-0.5411931818181819,-0.09517045454545454],[-0.5539772727272727,-0.11505681818181819],[-0.5667613636363636,-0.13068181818181818],[-0.5823863636363636,-0.1434659090909091],[-0.5980113636363636,-0.1534090909090909],[-0.6193181818181819,-0.16335227272727273],[-0.6491477272727273,-0.17045454545454547],[-0.6590909090909091,-0.171875],[-0.6860795454545455,-0.171875],[-0.7116477272727273,-0.16761363636363638],[-0.7372159090909091,-0.1590909090909091],[-0.7613636363636364,-0.14630681818181818],[-0.7769886363636364,-0.13352272727272727],[-0.7855113636363636,-0.12642045454545456],[-0.7954545454545455,-0.11505681818181819],[-0.8096590909090909,-0.09517045454545454],[-0.8238636363636364,-0.06534090909090909],[-0.8309659090909091,-0.03835227272727273],[-0.8338068181818182,-0.017045454545454544],[-0.8338068181818182,0.014204545454545456],[-0.8295454545454546,0.041193181818181816],[-0.8224431818181819,0.06534090909090909],[-0.8110795454545455,0.08948863636363637],[-0.7982954545454546,0.10795454545454546],[-0.7840909090909091,0.12357954545454546],[-0.7769886363636364,0.13068181818181818],[-0.765625,0.140625],[-0.7443181818181819,0.1534090909090909],[-0.7230113636363636,0.16193181818181818],[-0.7017045454545455,0.16761363636363638]],"segments":[{"type":"LINE","from":[-0.6903409090909091,0.1690340909090909],"to":[-0.6534090909090909,0.1690340909090909]},{"type":"LINE","from":[-0.6534090909090909,0.1690340909090909],"to":[-0.625,0.16335227272727273]},{"type":"LINE","from":[-0.625,0.16335227272727273],"to":[-0.6022727272727273,0.15482954545454547]},{"type":"LINE","from":[-0.6022727272727273,0.15482954545454547],"to":[-0.5809659090909091,0.14204545454545456]},{"type":"LINE","from":[-0.5809659090909091,0.14204545454545456],"to":[-0.5610795454545455,0.125]},{"type":"LINE","from":[-0.5610795454545455,0.125],"to":[-0.5568181818181819,0.11931818181818182]},{"type":"LINE","from":[-0.5568181818181819,0.11931818181818182],"to":[-0.5582386363636364,0.11221590909090909]},{"type":"LINE","from":[-0.5582386363636364,0.11221590909090909],"to":[-0.5880681818181819,0.08238636363636363]},{"type":"LINE","from":[-0.5880681818181819,0.08238636363636363],"to":[-0.5951704545454546,0.08096590909090909]},{"type":"LINE","from":[-0.5951704545454546,0.08096590909090909],"to":[-0.609375,0.09375]},{"type":"LINE","from":[-0.609375,0.09375],"to":[-0.6278409090909091,0.10511363636363637]},{"type":"LINE","from":[-0.6278409090909091,0.10511363636363637],"to":[-0.6477272727272727,0.11221590909090909]},{"type":"LINE","from":[-0.6477272727272727,0.11221590909090909],"to":[-0.6661931818181819,0.11505681818181819]},{"type":"LINE","from":[-0.6661931818181819,0.11505681818181819],"to":[-0.6903409090909091,0.11363636363636365]},{"type":"LINE","from":[-0.6903409090909091,0.11363636363636365],"to":[-0.7102272727272727,0.10795454545454546]},{"type":"LINE","from":[-0.7102272727272727,0.10795454545454546],"to":[-0.7315340909090909,0.09659090909090909]},{"type":"LINE","from":[-0.7315340909090909,0.09659090909090909],"to":[-0.7485795454545455,0.08096590909090909]},{"type":"LINE","from":[-0.7485795454545455,0.08096590909090909],"to":[-0.7613636363636364,0.061079545454545456]},{"type":"LINE","from":[-0.7613636363636364,0.061079545454545456],"to":[-0.7684659090909091,0.04261363636363637]},{"type":"LINE","from":[-0.7684659090909091,0.04261363636363637],"to":[-0.7741477272727273,0.018465909090909092]},{"type":"LINE","from":[-0.7741477272727273,0.018465909090909092],"to":[-0.7741477272727273,-0.019886363636363636]},{"type":"LINE","from":[-0.7741477272727273,-0.019886363636363636],"to":[-0.7698863636363636,-0.041193181818181816]},{"type":"LINE","from":[-0.7698863636363636,-0.041193181818181816],"to":[-0.7627840909090909,-0.061079545454545456]},{"type":"LINE","from":[-0.7627840909090909,-0.061079545454545456],"to":[-0.75,-0.08096590909090909]},{"type":"LINE","from":[-0.75,-0.08096590909090909],"to":[-0.734375,-0.09659090909090909]},{"type":"LINE","from":[-0.734375,-0.09659090909090909],"to":[-0.7144886363636364,-0.10795454545454546]},{"type":"LINE","from":[-0.7144886363636364,-0.10795454545454546],"to":[-0.7002840909090909,-0.11363636363636365]},{"type":"LINE","from":[-0.7002840909090909,-0.11363636363636365],"to":[-0.6860795454545455,-0.11647727272727273]},{"type":"LINE","from":[-0.6860795454545455,-0.11647727272727273],"to":[-0.6605113636363636,-0.11647727272727273]},{"type":"LINE","from":[-0.6605113636363636,-0.11647727272727273],"to":[-0.640625,-0.11221590909090909]},{"type":"LINE","from":[-0.640625,-0.11221590909090909],"to":[-0.6178977272727273,-0.10085227272727273]},{"type":"LINE","from":[-0.6178977272727273,-0.10085227272727273],"to":[-0.6022727272727273,-0.08664772727272728]},{"type":"LINE","from":[-0.6022727272727273,-0.08664772727272728],"to":[-0.5894886363636364,-0.06676136363636363]},{"type":"LINE","from":[-0.5894886363636364,-0.06676136363636363],"to":[-0.5823863636363636,-0.045454545454545456]},{"type":"LINE","from":[-0.5823863636363636,-0.045454545454545456],"to":[-0.5795454545454546,-0.03125]},{"type":"LINE","from":[-0.5795454545454546,-0.03125],"to":[-0.6747159090909091,-0.03125]},{"type":"LINE","from":[-0.6747159090909091,-0.03125],"to":[-0.6761363636363636,-0.02840909090909091]},{"type":"LINE","from":[-0.6761363636363636,-0.02840909090909091],"to":[-0.6761363636363636,0.015625]},{"type":"LINE","from":[-0.6761363636363636,0.015625],"to":[-0.671875,0.019886363636363636]},{"type":"LINE","from":[-0.671875,0.019886363636363636],"to":[-0.53125,0.019886363636363636]},{"type":"LINE","from":[-0.53125,0.019886363636363636],"to":[-0.5255681818181819,0.018465909090909092]},{"type":"LINE","from":[-0.5255681818181819,0.018465909090909092],"to":[-0.5241477272727273,0.015625]},{"type":"LINE","from":[-0.5241477272727273,0.015625],"to":[-0.5227272727272727,-0.018465909090909092]},{"type":"LINE","from":[-0.5227272727272727,-0.018465909090909092],"to":[-0.5255681818181819,-0.046875]},{"type":"LINE","from":[-0.5255681818181819,-0.046875],"to":[-0.5326704545454546,-0.07386363636363637]},{"type":"LINE","from":[-0.5326704545454546,-0.07386363636363637],"to":[-0.5411931818181819,-0.09517045454545454]},{"type":"LINE","from":[-0.5411931818181819,-0.09517045454545454],"to":[-0.5539772727272727,-0.11505681818181819]},{"type":"LINE","from":[-0.5539772727272727,-0.11505681818181819],"to":[-0.5667613636363636,-0.13068181818181818]},{"type":"LINE","from":[-0.5667613636363636,-0.13068181818181818],"to":[-0.5823863636363636,-0.1434659090909091]},{"type":"LINE","from":[-0.5823863636363636,-0.1434659090909091],"to":[-0.5980113636363636,-0.1534090909090909]},{"type":"LINE","from":[-0.5980113636363636,-0.1534090909090909],"to":[-0.6193181818181819,-0.16335227272727273]},{"type":"LINE","from":[-0.6193181818181819,-0.16335227272727273],"to":[-0.6491477272727273,-0.17045454545454547]},{"type":"LINE","from":[-0.6491477272727273,-0.17045454545454547],"to":[-0.6590909090909091,-0.171875]},{"type":"LINE","from":[-0.6590909090909091,-0.171875],"to":[-0.6860795454545455,-0.171875]},{"type":"LINE","from":[-0.6860795454545455,-0.171875],"to":[-0.7116477272727273,-0.16761363636363638]},{"type":"LINE","from":[-0.7116477272727273,-0.16761363636363638],"to":[-0.7372159090909091,-0.1590909090909091]},{"type":"LINE","from":[-0.7372159090909091,-0.1590909090909091],"to":[-0.7613636363636364,-0.14630681818181818]},{"type":"LINE","from":[-0.7613636363636364,-0.14630681818181818],"to":[-0.7769886363636364,-0.13352272727272727]},{"type":"LINE","from":[-0.7769886363636364,-0.13352272727272727],"to":[-0.7855113636363636,-0.12642045454545456]},{"type":"LINE","from":[-0.7855113636363636,-0.12642045454545456],"to":[-0.7954545454545455,-0.11505681818181819]},{"type":"LINE","from":[-0.7954545454545455,-0.11505681818181819],"to":[-0.8096590909090909,-0.09517045454545454]},{"type":"LINE","from":[-0.8096590909090909,-0.09517045454545454],"to":[-0.8238636363636364,-0.06534090909090909]},{"type":"LINE","from":[-0.8238636363636364,-0.06534090909090909],"to":[-0.8309659090909091,-0.03835227272727273]},{"type":"LINE","from":[-0.8309659090909091,-0.03835227272727273],"to":[-0.8338068181818182,-0.017045454545454544]},{"type":"LINE","from":[-0.8338068181818182,-0.017045454545454544],"to":[-0.8338068181818182,0.014204545454545456]},{"type":"LINE","from":[-0.8338068181818182,0.014204545454545456],"to":[-0.8295454545454546,0.041193181818181816]},{"type":"LINE","from":[-0.8295454545454546,0.041193181818181816],"to":[-0.8224431818181819,0.06534090909090909]},{"type":"LINE","from":[-0.8224431818181819,0.06534090909090909],"to":[-0.8110795454545455,0.08948863636363637]},{"type":"LINE","from":[-0.8110795454545455,0.08948863636363637],"to":[-0.7982954545454546,0.10795454545454546]},{"type":"LINE","from":[-0.7982954545454546,0.10795454545454546],"to":[-0.7840909090909091,0.12357954545454546]},{"type":"LINE","from":[-0.7840909090909091,0.12357954545454546],"to":[-0.7769886363636364,0.13068181818181818]},{"type":"LINE","from":[-0.7769886363636364,0.13068181818181818],"to":[-0.765625,0.140625]},{"type":"LINE","from":[-0.765625,0.140625],"to":[-0.7443181818181819,0.1534090909090909]},{"type":"LINE","from":[-0.7443181818181819,0.1534090909090909],"to":[-0.7230113636363636,0.16193181818181818]},{"type":"LINE","from":[-0.7230113636363636,0.16193181818181818],"to":[-0.7017045454545455,0.16761363636363638]}]},{"closed":true,"points":[[0.35511363636363635,0.1690340909090909],[0.38920454545454547,0.1690340909090909],[0.4161931818181818,0.16193181818181818],[0.4375,0.15056818181818182],[0.45028409090909094,0.13920454545454547],[0.4616477272727273,0.12357954545454546],[0.4701704545454546,0.10511363636363637],[0.46448863636363635,0.09943181818181819],[0.42613636363636365,0.08096590909090909],[0.41903409090909094,0.08238636363636363],[0.4090909090909091,0.10085227272727273],[0.3963068181818182,0.11079545454545454],[0.3806818181818182,0.11647727272727273],[0.359375,0.11647727272727273],[0.34232954545454547,0.11079545454545454],[0.3309659090909091,0.10085227272727273],[0.32528409090909094,0.08806818181818182],[0.32528409090909094,0.07102272727272728],[0.33238636363636365,0.05681818181818182],[0.34517045454545453,0.046875],[0.3622159090909091,0.03977272727272727],[0.40198863636363635,0.02556818181818182],[0.4275568181818182,0.014204545454545456],[0.44460227272727276,0.002840909090909091],[0.46022727272727276,-0.01278409090909091],[0.4715909090909091,-0.032670454545454544],[0.4772727272727273,-0.052556818181818184],[0.4786931818181818,-0.06392045454545454],[0.4786931818181818,-0.08096590909090909],[0.4744318181818182,-0.10369318181818182],[0.46590909090909094,-0.12357954545454546],[0.4545454545454546,-0.1377840909090909],[0.44460227272727276,-0.14772727272727273],[0.4275568181818182,-0.1590909090909091],[0.40482954545454547,-0.16761363636363638],[0.39204545454545453,-0.17045454545454547],[0.37926136363636365,-0.171875],[0.3622159090909091,-0.171875],[0.34232954545454547,-0.1690340909090909],[0.3210227272727273,-0.16193181818181818],[0.3053977272727273,-0.1534090909090909],[0.2911931818181818,-0.14204545454545456],[0.2840909090909091,-0.13494318181818182],[0.2741477272727273,-0.12357954545454546],[0.26278409090909094,-0.10369318181818182],[0.2556818181818182,-0.08522727272727273],[0.2556818181818182,-0.078125],[0.3068181818181818,-0.05823863636363637],[0.30965909090909094,-0.05965909090909091],[0.31676136363636365,-0.08096590909090909],[0.32528409090909094,-0.09517045454545454],[0.3309659090909091,-0.10227272727272728],[0.34375,-0.11079545454545454],[0.35795454545454547,-0.11647727272727273],[0.3849431818181818,-0.11647727272727273],[0.3991477272727273,-0.11079545454545454],[0.41051136363636365,-0.10227272727272728],[0.41903409090909094,-0.08806818181818182],[0.42045454545454547,-0.08096590909090909],[0.42045454545454547,-0.06534090909090909],[0.4161931818181818,-0.052556818181818184],[0.4090909090909091,-0.04261363636363637],[0.3934659090909091,-0.032670454545454544],[0.36647727272727276,-0.021306818181818184],[0.32954545454545453,-0.007102272727272728],[0.30965909090909094,0.002840909090909091],[0.2897727272727273,0.018465909090909092],[0.28125,0.02840909090909091],[0.2713068181818182,0.048295454545454544],[0.26704545454545453,0.06818181818181818],[0.26704545454545453,0.08664772727272728],[0.2713068181818182,0.10653409090909091],[0.28267045454545453,0.12926136363636365],[0.29545454545454547,0.1434659090909091],[0.31392045454545453,0.15625],[0.3309659090909091,0.16335227272727273],[0.3465909090909091,0.16761363636363638]],"segments":[{"type":"LINE","from":[0.35511363636363635,0.1690340909090909],"to":[0.38920454545454547,0.1690340909090909]},{"type":"LINE","from":[0.38920454545454547,0.1690340909090909],"to":[0.4161931818181818,0.16193181818181818]},{"type":"LINE","from":[0.4161931818181818,0.16193181818181818],"to":[0.4375,0.15056818181818182]},{"type":"LINE","from":[0.4375,0.15056818181818182],"to":[0.45028409090909094,0.13920454545454547]},{"type":"LINE","from":[0.45028409090909094,0.13920454545454547],"to":[0.4616477272727273,0.12357954545454546]},{"type":"LINE","from":[0.4616477272727273,0.12357954545454546],"to":[0.4701704545454546,0.10511363636363637]},{"type":"LINE","from":[0.4701704545454546,0.10511363636363637],"to":[0.46448863636363635,0.09943181818181819]},{"type":"LINE","from":[0.46448863636363635,0.09943181818181819],"to":[0.42613636363636365,0.08096590909090909]},{"type":"LINE","from":[0.42613636363636365,0.08096590909090909],"to":[0.41903409090909094,0.08238636363636363]},{"type":"LINE","from":[0.41903409090909094,0.08238636363636363],"to":[0.4090909090909091,0.10085227272727273]},{"type":"LINE","from":[0.4090909090909091,0.10085227272727273],"to":[0.3963068181818182,0.11079545454545454]},{"type":"LINE","from":[0.3963068181818182,0.11079545454545454],"to":[0.3806818181818182,0.11647727272727273]},{"type":"LINE","from":[0.3806818181818182,0.11647727272727273],"to":[0.359375,0.11647727272727273]},{"type":"LINE","from":[0.359375,0.11647727272727273],"to":[0.34232954545454547,0.11079545454545454]},{"type":"LINE","from":[0.34232954545454547,0.11079545454545454],"to":[0.3309659090909091,0.10085227272727273]},{"type":"LINE","from":[0.3309659090909091,0.10085227272727273],"to":[0.32528409090909094,0.08806818181818182]},{"type":"LINE","from":[0.32528409090909094,0.08806818181818182],"to":[0.32528409090909094,0.07102272727272728]},{"type":"LINE","from":[0.32528409090909094,0.07102272727272728],"to":[0.33238636363636365,0.05681818181818182]},{"type":"LINE","from":[0.33238636363636365,0.05681818181818182],"to":[0.34517045454545453,0.046875]},{"type":"LINE","from":[0.34517045454545453,0.046875],"to":[0.3622159090909091,0.03977272727272727]},{"type":"LINE","from":[0.3622159090909091,0.03977272727272727],"to":[0.40198863636363635,0.02556818181818182]},{"type":"LINE","from":[0.40198863636363635,0.02556818181818182],"to":[0.4275568181818182,0.014204545454545456]},{"type":"LINE","from":[0.4275568181818182,0.014204545454545456],"to":[0.44460227272727276,0.002840909090909091]},{"type":"LINE","from":[0.44460227272727276,0.002840909090909091],"to":[0.46022727272727276,-0.01278409090909091]},{"type":"LINE","from":[0.46022727272727276,-0.01278409090909091],"to":[0.4715909090909091,-0.032670454545454544]},{"type":"LINE","from":[0.4715909090909091,-0.032670454545454544],"to":[0.4772727272727273,-0.052556818181818184]},{"type":"LINE","from":[0.4772727272727273,-0.052556818181818184],"to":[0.4786931818181818,-0.06392045454545454]},{"type":"LINE","from":[0.4786931818181818,-0.06392045454545454],"to":[0.4786931818181818,-0.08096590909090909]},{"type":"LINE","from":[0.4786931818181818,-0.08096590909090909],"to":[0.4744318181818182,-0.10369318181818182]},{"type":"LINE","from":[0.4744318181818182,-0.10369318181818182],"to":[0.46590909090909094,-0.12357954545454546]},{"type":"LINE","from":[0.46590909090909094,-0.12357954545454546],"to":[0.4545454545454546,-0.1377840909090909]},{"type":"LINE","from":[0.4545454545454546,-0.1377840909090909],"to":[0.44460227272727276,-0.14772727272727273]},{"type":"LINE","from":[0.44460227272727276,-0.14772727272727273],"to":[0.4275568181818182,-0.1590909090909091]},{"type":"LINE","from":[0.4275568181818182,-0.1590909090909091],"to":[0.40482954545454547,-0.16761363636363638]},{"type":"LINE","from":[0.40482954545454547,-0.16761363636363638],"to":[0.39204545454545453,-0.17045454545454547]},{"type":"LINE","from":[0.39204545454545453,-0.17045454545454547],"to":[0.37926136363636365,-0.171875]},{"type":"LINE","from":[0.37926136363636365,-0.171875],"to":[0.3622159090909091,-0.171875]},{"type":"LINE","from":[0.3622159090909091,-0.171875],"to":[0.34232954545454547,-0.1690340909090909]},{"type":"LINE","from":[0.34232954545454547,-0.1690340909090909],"to":[0.3210227272727273,-0.16193181818181818]},{"type":"LINE","from":[0.3210227272727273,-0.16193181818181818],"to":[0.3053977272727273,-0.1534090909090909]},{"type":"LINE","from":[0.3053977272727273,-0.1534090909090909],"to":[0.2911931818181818,-0.14204545454545456]},{"type":"LINE","from":[0.2911931818181818,-0.14204545454545456],"to":[0.2840909090909091,-0.13494318181818182]},{"type":"LINE","from":[0.2840909090909091,-0.13494318181818182],"to":[0.2741477272727273,-0.12357954545454546]},{"type":"LINE","from":[0.2741477272727273,-0.12357954545454546],"to":[0.26278409090909094,-0.10369318181818182]},{"type":"LINE","from":[0.26278409090909094,-0.10369318181818182],"to":[0.2556818181818182,-0.08522727272727273]},{"type":"LINE","from":[0.2556818181818182,-0.08522727272727273],"to":[0.2556818181818182,-0.078125]},{"type":"LINE","from":[0.2556818181818182,-0.078125],"to":[0.3068181818181818,-0.05823863636363637]},{"type":"LINE","from":[0.3068181818181818,-0.05823863636363637],"to":[0.30965909090909094,-0.05965909090909091]},{"type":"LINE","from":[0.30965909090909094,-0.05965909090909091],"to":[0.31676136363636365,-0.08096590909090909]},{"type":"LINE","from":[0.31676136363636365,-0.08096590909090909],"to":[0.32528409090909094,-0.09517045454545454]},{"type":"LINE","from":[0.32528409090909094,-0.09517045454545454],"to":[0.3309659090909091,-0.10227272727272728]},{"type":"LINE","from":[0.3309659090909091,-0.10227272727272728],"to":[0.34375,-0.11079545454545454]},{"type":"LINE","from":[0.34375,-0.11079545454545454],"to":[0.35795454545454547,-0.11647727272727273]},{"type":"LINE","from":[0.35795454545454547,-0.11647727272727273],"to":[0.3849431818181818,-0.11647727272727273]},{"type":"LINE","from":[0.3849431818181818,-0.11647727272727273],"to":[0.3991477272727273,-0.11079545454545454]},{"type":"LINE","from":[0.3991477272727273,-0.11079545454545454],"to":[0.41051136363636365,-0.10227272727272728]},{"type":"LINE","from":[0.41051136363636365,-0.10227272727272728],"to":[0.41903409090909094,-0.08806818181818182]},{"type":"LINE","from":[0.41903409090909094,-0.08806818181818182],"to":[0.42045454545454547,-0.08096590909090909]},{"type":"LINE","from":[0.42045454545454547,-0.08096590909090909],"to":[0.42045454545454547,-0.06534090909090909]},{"type":"LINE","from":[0.42045454545454547,-0.06534090909090909],"to":[0.4161931818181818,-0.052556818181818184]},{"type":"LINE","from":[0.4161931818181818,-0.052556818181818184],"to":[0.4090909090909091,-0.04261363636363637]},{"type":"LINE","from":[0.4090909090909091,-0.04261363636363637],"to":[0.3934659090909091,-0.032670454545454544]},{"type":"LINE","from":[0.3934659090909091,-0.032670454545454544],"to":[0.36647727272727276,-0.021306818181818184]},{"type":"LINE","from":[0.36647727272727276,-0.021306818181818184],"to":[0.32954545454545453,-0.007102272727272728]},{"type":"LINE","from":[0.32954545454545453,-0.007102272727272728],"to":[0.30965909090909094,0.002840909090909091]},{"type":"LINE","from":[0.30965909090909094,0.002840909090909091],"to":[0.2897727272727273,0.018465909090909092]},{"type":"LINE","from":[0.2897727272727273,0.018465909090909092],"to":[0.28125,0.02840909090909091]},{"type":"LINE","from":[0.28125,0.02840909090909091],"to":[0.2713068181818182,0.048295454545454544]},{"type":"LINE","from":[0.2713068181818182,0.048295454545454544],"to":[0.26704545454545453,0.06818181818181818]},{"type":"LINE","from":[0.26704545454545453,0.06818181818181818],"to":[0.26704545454545453,0.08664772727272728]},{"type":"LINE","from":[0.26704545454545453,0.08664772727272728],"to":[0.2713068181818182,0.10653409090909091]},{"type":"LINE","from":[0.2713068181818182,0.10653409090909091],"to":[0.28267045454545453,0.12926136363636365]},{"type":"LINE","from":[0.28267045454545453,0.12926136363636365],"to":[0.29545454545454547,0.1434659090909091]},{"type":"LINE","from":[0.29545454545454547,0.1434659090909091],"to":[0.31392045454545453,0.15625]},{"type":"LINE","from":[0.31392045454545453,0.15625],"to":[0.3309659090909091,0.16335227272727273]},{"type":"LINE","from":[0.3309659090909091,0.16335227272727273],"to":[0.3465909090909091,0.16761363636363638]}]},{"closed":true,"points":[[0.7073863636363636,0.1690340909090909],[0.7400568181818182,0.1690340909090909],[0.7599431818181819,0.16477272727272727],[0.7784090909090909,0.15767045454545456],[0.7954545454545455,0.14630681818181818],[0.8053977272727273,0.13636363636363635],[0.8181818181818182,0.11647727272727273],[0.8224431818181819,0.10369318181818182],[0.8110795454545455,0.09659090909090909],[0.7784090909090909,0.08096590909090909],[0.7713068181818182,0.08238636363636363],[0.7613636363636364,0.10085227272727273],[0.7485795454545455,0.11079545454545454],[0.7329545454545455,0.11647727272727273],[0.7130681818181819,0.11647727272727273],[0.6988636363636364,0.11221590909090909],[0.6860795454545455,0.10369318181818182],[0.6789772727272727,0.09090909090909091],[0.6775568181818182,0.07670454545454546],[0.6818181818181819,0.0625],[0.6875,0.05397727272727273],[0.703125,0.04403409090909091],[0.7585227272727273,0.024147727272727272],[0.7855113636363636,0.011363636363636364],[0.8025568181818182,-0.0014204545454545455],[0.8153409090909091,-0.015625],[0.8267045454545455,-0.03835227272727273],[0.8309659090909091,-0.05681818181818182],[0.8309659090909091,-0.08664772727272728],[0.8252840909090909,-0.109375],[0.8167613636363636,-0.12642045454545456],[0.8039772727272727,-0.14204545454545456],[0.7897727272727273,-0.1534090909090909],[0.7670454545454546,-0.16477272727272727],[0.7443181818181819,-0.17045454545454547],[0.7272727272727273,-0.171875],[0.703125,-0.17045454545454547],[0.6818181818181819,-0.16477272727272727],[0.6590909090909091,-0.1534090909090909],[0.6477272727272727,-0.14488636363636365],[0.6335227272727273,-0.13210227272727273],[0.6207386363636364,-0.11221590909090909],[0.6122159090909091,-0.09375],[0.609375,-0.08522727272727273],[0.6107954545454546,-0.078125],[0.6519886363636364,-0.061079545454545456],[0.6605113636363636,-0.05823863636363637],[0.6633522727272727,-0.061079545454545456],[0.6704545454545455,-0.08238636363636363],[0.6803977272727273,-0.09801136363636363],[0.6931818181818182,-0.109375],[0.7059659090909091,-0.11505681818181819],[0.7116477272727273,-0.11647727272727273],[0.7386363636363636,-0.11647727272727273],[0.7528409090909091,-0.11079545454545454],[0.765625,-0.09943181818181819],[0.7713068181818182,-0.08806818181818182],[0.7727272727272727,-0.08380681818181819],[0.7727272727272727,-0.0625],[0.7670454545454546,-0.049715909090909095],[0.7571022727272727,-0.03835227272727273],[0.734375,-0.026988636363636364],[0.6818181818181819,-0.007102272727272728],[0.6633522727272727,0.002840909090909091],[0.6477272727272727,0.014204545454545456],[0.6363636363636364,0.02556818181818182],[0.6264204545454546,0.04261363636363637],[0.6207386363636364,0.0625],[0.6207386363636364,0.08948863636363637],[0.6264204545454546,0.11221590909090909],[0.6349431818181819,0.1278409090909091],[0.6477272727272727,0.14204545454545456],[0.6576704545454546,0.15056818181818182],[0.6789772727272727,0.16193181818181818],[0.6988636363636364,0.16761363636363638]],"segments":[{"type":"LINE","from":[0.7073863636363636,0.1690340909090909],"to":[0.7400568181818182,0.1690340909090909]},{"type":"LINE","from":[0.7400568181818182,0.1690340909090909],"to":[0.7599431818181819,0.16477272727272727]},{"type":"LINE","from":[0.7599431818181819,0.16477272727272727],"to":[0.7784090909090909,0.15767045454545456]},{"type":"LINE","from":[0.7784090909090909,0.15767045454545456],"to":[0.7954545454545455,0.14630681818181818]},{"type":"LINE","from":[0.7954545454545455,0.14630681818181818],"to":[0.8053977272727273,0.13636363636363635]},{"type":"LINE","from":[0.8053977272727273,0.13636363636363635],"to":[0.8181818181818182,0.11647727272727273]},{"type":"LINE","from":[0.8181818181818182,0.11647727272727273],"to":[0.8224431818181819,0.10369318181818182]},{"type":"LINE","from":[0.8224431818181819,0.10369318181818182],"to":[0.8110795454545455,0.09659090909090909]},{"type":"LINE","from":[0.8110795454545455,0.09659090909090909],"to":[0.7784090909090909,0.08096590909090909]},{"type":"LINE","from":[0.7784090909090909,0.08096590909090909],"to":[0.7713068181818182,0.08238636363636363]},{"type":"LINE","from":[0.7713068181818182,0.08238636363636363],"to":[0.7613636363636364,0.10085227272727273]},{"type":"LINE","from":[0.7613636363636364,0.10085227272727273],"to":[0.7485795454545455,0.11079545454545454]},{"type":"LINE","from":[0.7485795454545455,0.11079545454545454],"to":[0.7329545454545455,0.11647727272727273]},{"type":"LINE","from":[0.7329545454545455,0.11647727272727273],"to":[0.7130681818181819,0.11647727272727273]},{"type":"LINE","from":[0.7130681818181819,0.11647727272727273],"to":[0.6988636363636364,0.11221590909090909]},{"type":"LINE","from":[0.6988636363636364,0.11221590909090909],"to":[0.6860795454545455,0.10369318181818182]},{"type":"LINE","from":[0.6860795454545455,0.10369318181818182],"to":[0.6789772727272727,0.09090909090909091]},{"type":"LINE","from":[0.6789772727272727,0.09090909090909091],"to":[0.6775568181818182,0.07670454545454546]},{"type":"LINE","from":[0.6775568181818182,0.07670454545454546],"to":[0.6818181818181819,0.0625]},{"type":"LINE","from":[0.6818181818181819,0.0625],"to":[0.6875,0.05397727272727273]},{"type":"LINE","from":[0.6875,0.05397727272727273],"to":[0.703125,0.04403409090909091]},{"type":"LINE","from":[0.703125,0.04403409090909091],"to":[0.7585227272727273,0.024147727272727272]},{"type":"LINE","from":[0.7585227272727273,0.024147727272727272],"to":[0.7855113636363636,0.011363636363636364]},{"type":"LINE","from":[0.7855113636363636,0.011363636363636364],"to":[0.8025568181818182,-0.0014204545454545455]},{"type":"LINE","from":[0.8025568181818182,-0.0014204545454545455],"to":[0.8153409090909091,-0.015625]},{"type":"LINE","from":[0.8153409090909091,-0.015625],"to":[0.8267045454545455,-0.03835227272727273]},{"type":"LINE","from":[0.8267045454545455,-0.03835227272727273],"to":[0.8309659090909091,-0.05681818181818182]},{"type":"LINE","from":[0.8309659090909091,-0.05681818181818182],"to":[0.8309659090909091,-0.08664772727272728]},{"type":"LINE","from":[0.8309659090909091,-0.08664772727272728],"to":[0.8252840909090909,-0.109375]},{"type":"LINE","from":[0.8252840909090909,-0.109375],"to":[0.8167613636363636,-0.12642045454545456]},{"type":"LINE","from":[0.8167613636363636,-0.12642045454545456],"to":[0.8039772727272727,-0.14204545454545456]},{"type":"LINE","from":[0.8039772727272727,-0.14204545454545456],"to":[0.7897727272727273,-0.1534090909090909]},{"type":"LINE","from":[0.7897727272727273,-0.1534090909090909],"to":[0.7670454545454546,-0.16477272727272727]},{"type":"LINE","from":[0.7670454545454546,-0.16477272727272727],"to":[0.7443181818181819,-0.17045454545454547]},{"type":"LINE","from":[0.7443181818181819,-0.17045454545454547],"to":[0.7272727272727273,-0.171875]},{"type":"LINE","from":[0.7272727272727273,-0.171875],"to":[0.703125,-0.17045454545454547]},{"type":"LINE","from":[0.703125,-0.17045454545454547],"to":[0.6818181818181819,-0.16477272727272727]},{"type":"LINE","from":[0.6818181818181819,-0.16477272727272727],"to":[0.6590909090909091,-0.1534090909090909]},{"type":"LINE","from":[0.6590909090909091,-0.1534090909090909],"to":[0.6477272727272727,-0.14488636363636365]},{"type":"LINE","from":[0.6477272727272727,-0.14488636363636365],"to":[0.6335227272727273,-0.13210227272727273]},{"type":"LINE","from":[0.6335227272727273,-0.13210227272727273],"to":[0.6207386363636364,-0.11221590909090909]},{"type":"LINE","from":[0.6207386363636364,-0.11221590909090909],"to":[0.6122159090909091,-0.09375]},{"type":"LINE","from":[0.6122159090909091,-0.09375],"to":[0.609375,-0.08522727272727273]},{"type":"LINE","from":[0.609375,-0.08522727272727273],"to":[0.6107954545454546,-0.078125]},{"type":"LINE","from":[0.6107954545454546,-0.078125],"to":[0.6519886363636364,-0.061079545454545456]},{"type":"LINE","from":[0.6519886363636364,-0.061079545454545456],"to":[0.6605113636363636,-0.05823863636363637]},{"type":"LINE","from":[0.6605113636363636,-0.05823863636363637],"to":[0.6633522727272727,-0.061079545454545456]},{"type":"LINE","from":[0.6633522727272727,-0.061079545454545456],"to":[0.6704545454545455,-0.08238636363636363]},{"type":"LINE","from":[0.6704545454545455,-0.08238636363636363],"to":[0.6803977272727273,-0.09801136363636363]},{"type":"LINE","from":[0.6803977272727273,-0.09801136363636363],"to":[0.6931818181818182,-0.109375]},{"type":"LINE","from":[0.6931818181818182,-0.109375],"to":[0.7059659090909091,-0.11505681818181819]},{"type":"LINE","from":[0.7059659090909091,-0.11505681818181819],"to":[0.7116477272727273,-0.11647727272727273]},{"type":"LINE","from":[0.7116477272727273,-0.11647727272727273],"to":[0.7386363636363636,-0.11647727272727273]},{"type":"LINE","from":[0.7386363636363636,-0.11647727272727273],"to":[0.7528409090909091,-0.11079545454545454]},{"type":"LINE","from":[0.7528409090909091,-0.11079545454545454],"to":[0.765625,-0.09943181818181819]},{"type":"LINE","from":[0.765625,-0.09943181818181819],"to":[0.7713068181818182,-0.08806818181818182]},{"type":"LINE","from":[0.7713068181818182,-0.08806818181818182],"to":[0.7727272727272727,-0.08380681818181819]},{"type":"LINE","from":[0.7727272727272727,-0.08380681818181819],"to":[0.7727272727272727,-0.0625]},{"type":"LINE","from":[0.7727272727272727,-0.0625],"to":[0.7670454545454546,-0.049715909090909095]},{"type":"LINE","from":[0.7670454545454546,-0.049715909090909095],"to":[0.7571022727272727,-0.03835227272727273]},{"type":"LINE","from":[0.7571022727272727,-0.03835227272727273],"to":[0.734375,-0.026988636363636364]},{"type":"LINE","from":[0.734375,-0.026988636363636364],"to":[0.6818181818181819,-0.007102272727272728]},{"type":"LINE","from":[0.6818181818181819,-0.007102272727272728],"to":[0.6633522727272727,0.002840909090909091]},{"type":"LINE","from":[0.6633522727272727,0.002840909090909091],"to":[0.6477272727272727,0.014204545454545456]},{"type":"LINE","from":[0.6477272727272727,0.014204545454545456],"to":[0.6363636363636364,0.02556818181818182]},{"type":"LINE","from":[0.6363636363636364,0.02556818181818182],"to":[0.6264204545454546,0.04261363636363637]},{"type":"LINE","from":[0.6264204545454546,0.04261363636363637],"to":[0.6207386363636364,0.0625]},{"type":"LINE","from":[0.6207386363636364,0.0625],"to":[0.6207386363636364,0.08948863636363637]},{"type":"LINE","from":[0.6207386363636364,0.08948863636363637],"to":[0.6264204545454546,0.11221590909090909]},{"type":"LINE","from":[0.6264204545454546,0.11221590909090909],"to":[0.6349431818181819,0.1278409090909091]},{"type":"LINE","from":[0.6349431818181819,0.1278409090909091],"to":[0.6477272727272727,0.14204545454545456]},{"type":"LINE","from":[0.6477272727272727,0.14204545454545456],"to":[0.6576704545454546,0.15056818181818182]},{"type":"LINE","from":[0.6576704545454546,0.15056818181818182],"to":[0.6789772727272727,0.16193181818181818]},{"type":"LINE","from":[0.6789772727272727,0.16193181818181818],"to":[0.6988636363636364,0.16761363636363638]}]},{"closed":true,"points":[[-0.4857954545454546,0.16193181818181818],[-0.30113636363636365,0.16193181818181818],[-0.29261363636363635,0.16051136363636365],[-0.29261363636363635,0.11079545454545454],[-0.29403409090909094,0.109375],[-0.42897727272727276,0.109375],[-0.42897727272727276,0.02556818181818182],[-0.30965909090909094,0.02556818181818182],[-0.30823863636363635,0.024147727272727272],[-0.30823863636363635,-0.024147727272727272],[-0.30965909090909094,-0.02556818181818182],[-0.42897727272727276,-0.02556818181818182],[-0.42897727272727276,-0.11079545454545454],[-0.29403409090909094,-0.11079545454545454],[-0.29261363636363635,-0.11221590909090909],[-0.29261363636363635,-0.16335227272727273],[-0.4857954545454546,-0.16335227272727273],[-0.4872159090909091,-0.008522727272727272],[-0.4872159090909091,0.16051136363636365]],"segments":[{"type":"LINE","from":[-0.4857954545454546,0.16193181818181818],"to":[-0.30113636363636365,0.16193181818181818]},{"type":"LINE","from":[-0.30113636363636365,0.16193181818181818],"to":[-0.29261363636363635,0.16051136363636365]},{"type":"LINE","from":[-0.29261363636363635,0.16051136363636365],"to":[-0.29261363636363635,0.11079545454545454]},{"type":"LINE","from":[-0.29261363636363635,0.11079545454545454],"to":[-0.29403409090909094,0.109375]},{"type":"LINE","from":[-0.29403409090909094,0.109375],"to":[-0.42897727272727276,0.109375]},{"type":"LINE","from":[-0.42897727272727276,0.109375],"to":[-0.42897727272727276,0.02556818181818182]},{"type":"LINE","from":[-0.42897727272727276,0.02556818181818182],"to":[-0.30965909090909094,0.02556818181818182]},{"type":"LINE","from":[-0.30965909090909094,0.02556818181818182],"to":[-0.30823863636363635,0.024147727272727272]},{"type":"LINE","from":[-0.30823863636363635,0.024147727272727272],"to":[-0.30823863636363635,-0.024147727272727272]},{"type":"LINE","from":[-0.30823863636363635,-0.024147727272727272],"to":[-0.30965909090909094,-0.02556818181818182]},{"type":"LINE","from":[-0.30965909090909094,-0.02556818181818182],"to":[-0.42897727272727276,-0.02556818181818182]},{"type":"LINE","from":[-0.42897727272727276,-0.02556818181818182],"to":[-0.42897727272727276,-0.11079545454545454]},{"type":"LINE","from":[-0.42897727272727276,-0.11079545454545454],"to":[-0.29403409090909094,-0.11079545454545454]},{"type":"LINE","from":[-0.29403409090909094,-0.11079545454545454],"to":[-0.29261363636363635,-0.11221590909090909]},{"type":"LINE","from":[-0.29261363636363635,-0.11221590909090909],"to":[-0.29261363636363635,-0.16335227272727273]},{"type":"LINE","from":[-0.29261363636363635,-0.16335227272727273],"to":[-0.4857954545454546,-0.16335227272727273]},{"type":"LINE","from":[-0.4857954545454546,-0.16335227272727273],"to":[-0.4872159090909091,-0.008522727272727272]},{"type":"LINE","from":[-0.4872159090909091,-0.008522727272727272],"to":[-0.4872159090909091,0.16051136363636365]}]},{"closed":true,"points":[[-0.25,0.16193181818181818],[-0.1875,0.16193181818181818],[-0.18039772727272727,0.15482954545454547],[-0.16051136363636365,0.11789772727272728],[-0.11789772727272728,0.041193181818181816],[-0.09517045454545454,0],[-0.07528409090909091,-0.036931818181818184],[-0.06676136363636363,-0.052556818181818184],[-0.06676136363636363,-0.05539772727272727],[-0.0625,-0.05539772727272727],[-0.06392045454545454,-0.03409090909090909],[-0.06534090909090909,0.02556818181818182],[-0.06534090909090909,0.16051136363636365],[-0.06392045454545454,0.16193181818181818],[-0.03125,0.16193181818181818],[-0.008522727272727272,0.16051136363636365],[-0.008522727272727272,-0.16193181818181818],[-0.009943181818181818,-0.16335227272727273],[-0.06534090909090909,-0.16335227272727273],[-0.07386363636363637,-0.15056818181818182],[-0.09375,-0.11363636363636365],[-0.11221590909090909,-0.08096590909090909],[-0.13068181818181818,-0.046875],[-0.15056818181818182,-0.011363636363636364],[-0.1690340909090909,0.022727272727272728],[-0.1875,0.05539772727272727],[-0.19460227272727273,0.06818181818181818],[-0.19460227272727273,-0.16335227272727273],[-0.25,-0.16335227272727273],[-0.25142045454545453,-0.14914772727272727],[-0.25142045454545453,0.16051136363636365]],"segments":[{"type":"LINE","from":[-0.25,0.16193181818181818],"to":[-0.1875,0.16193181818181818]},{"type":"LINE","from":[-0.1875,0.16193181818181818],"to":[-0.18039772727272727,0.15482954545454547]},{"type":"LINE","from":[-0.18039772727272727,0.15482954545454547],"to":[-0.16051136363636365,0.11789772727272728]},{"type":"LINE","from":[-0.16051136363636365,0.11789772727272728],"to":[-0.11789772727272728,0.041193181818181816]},{"type":"LINE","from":[-0.11789772727272728,0.041193181818181816],"to":[-0.09517045454545454,0]},{"type":"LINE","from":[-0.09517045454545454,0],"to":[-0.07528409090909091,-0.036931818181818184]},{"type":"LINE","from":[-0.07528409090909091,-0.036931818181818184],"to":[-0.06676136363636363,-0.052556818181818184]},{"type":"LINE","from":[-0.06676136363636363,-0.052556818181818184],"to":[-0.06676136363636363,-0.05539772727272727]},{"type":"LINE","from":[-0.06676136363636363,-0.05539772727272727],"to":[-0.0625,-0.05539772727272727]},{"type":"LINE","from":[-0.0625,-0.05539772727272727],"to":[-0.06392045454545454,-0.03409090909090909]},{"type":"LINE","from":[-0.06392045454545454,-0.03409090909090909],"to":[-0.06534090909090909,0.02556818181818182]},{"type":"LINE","from":[-0.06534090909090909,0.02556818181818182],"to":[-0.06534090909090909,0.16051136363636365]},{"type":"LINE","from":[-0.06534090909090909,0.16051136363636365],"to":[-0.06392045454545454,0.16193181818181818]},{"type":"LINE","from":[-0.06392045454545454,0.16193181818181818],"to":[-0.03125,0.16193181818181818]},{"type":"LINE","from":[-0.03125,0.16193181818181818],"to":[-0.008522727272727272,0.16051136363636365]},{"type":"LINE","from":[-0.008522727272727272,0.16051136363636365],"to":[-0.008522727272727272,-0.16193181818181818]},{"type":"LINE","from":[-0.008522727272727272,-0.16193181818181818],"to":[-0.009943181818181818,-0.16335227272727273]},{"type":"LINE","from":[-0.009943181818181818,-0.16335227272727273],"to":[-0.06534090909090909,-0.16335227272727273]},{"type":"LINE","from":[-0.06534090909090909,-0.16335227272727273],"to":[-0.07386363636363637,-0.15056818181818182]},{"type":"LINE","from":[-0.07386363636363637,-0.15056818181818182],"to":[-0.09375,-0.11363636363636365]},{"type":"LINE","from":[-0.09375,-0.11363636363636365],"to":[-0.11221590909090909,-0.08096590909090909]},{"type":"LINE","from":[-0.11221590909090909,-0.08096590909090909],"to":[-0.13068181818181818,-0.046875]},{"type":"LINE","from":[-0.13068181818181818,-0.046875],"to":[-0.15056818181818182,-0.011363636363636364]},{"type":"LINE","from":[-0.15056818181818182,-0.011363636363636364],"to":[-0.1690340909090909,0.022727272727272728]},{"type":"LINE","from":[-0.1690340909090909,0.022727272727272728],"to":[-0.1875,0.05539772727272727]},{"type":"LINE","from":[-0.1875,0.05539772727272727],"to":[-0.19460227272727273,0.06818181818181818]},{"type":"LINE","from":[-0.19460227272727273,0.06818181818181818],"to":[-0.19460227272727273,-0.16335227272727273]},{"type":"LINE","from":[-0.19460227272727273,-0.16335227272727273],"to":[-0.25,-0.16335227272727273]},{"type":"LINE","from":[-0.25,-0.16335227272727273],"to":[-0.25142045454545453,-0.14914772727272727]},{"type":"LINE","from":[-0.25142045454545453,-0.14914772727272727],"to":[-0.25142045454545453,0.16051136363636365]}]},{"closed":true,"points":[[0.5213068181818182,0.16193181818181818],[0.5710227272727273,0.16193181818181818],[0.5767045454545455,0.16051136363636365],[0.5752840909090909,-0.16335227272727273],[0.5184659090909091,-0.16335227272727273],[0.5184659090909091,0.07102272727272728],[0.5198863636363636,0.16051136363636365]],"segments":[{"type":"LINE","from":[0.5213068181818182,0.16193181818181818],"to":[0.5710227272727273,0.16193181818181818]},{"type":"LINE","from":[0.5710227272727273,0.16193181818181818],"to":[0.5767045454545455,0.16051136363636365]},{"type":"LINE","from":[0.5767045454545455,0.16051136363636365],"to":[0.5752840909090909,-0.16335227272727273]},{"type":"LINE","from":[0.5752840909090909,-0.16335227272727273],"to":[0.5184659090909091,-0.16335227272727273]},{"type":"LINE","from":[0.5184659090909091,-0.16335227272727273],"to":[0.5184659090909091,0.07102272727272728]},{"type":"LINE","from":[0.5184659090909091,0.07102272727272728],"to":[0.5198863636363636,0.16051136363636365]}]},{"closed":true,"points":[[0.05397727272727273,0.16193181818181818],[0.22869318181818182,0.16193181818181818],[0.23011363636363638,0.16051136363636365],[0.23011363636363638,0.11079545454545454],[0.22869318181818182,0.109375],[0.09517045454545454,0.10795454545454546],[0.09517045454545454,0.026988636363636364],[0.21448863636363638,0.02556818181818182],[0.21448863636363638,-0.024147727272727272],[0.21306818181818182,-0.02556818181818182],[0.09517045454545454,-0.026988636363636364],[0.09517045454545454,-0.109375],[0.22869318181818182,-0.11079545454545454],[0.23011363636363638,-0.11221590909090909],[0.23011363636363638,-0.16193181818181818],[0.22869318181818182,-0.16335227272727273],[0.036931818181818184,-0.16335227272727273],[0.036931818181818184,0.16051136363636365]],"segments":[{"type":"LINE","from":[0.05397727272727273,0.16193181818181818],"to":[0.22869318181818182,0.16193181818181818]},{"type":"LINE","from":[0.22869318181818182,0.16193181818181818],"to":[0.23011363636363638,0.16051136363636365]},{"type":"LINE","from":[0.23011363636363638,0.16051136363636365],"to":[0.23011363636363638,0.11079545454545454]},{"type":"LINE","from":[0.23011363636363638,0.11079545454545454],"to":[0.22869318181818182,0.109375]},{"type":"LINE","from":[0.22869318181818182,0.109375],"to":[0.09517045454545454,0.10795454545454546]},{"type":"LINE","from":[0.09517045454545454,0.10795454545454546],"to":[0.09517045454545454,0.026988636363636364]},{"type":"LINE","from":[0.09517045454545454,0.026988636363636364],"to":[0.21448863636363638,0.02556818181818182]},{"type":"LINE","from":[0.21448863636363638,0.02556818181818182],"to":[0.21448863636363638,-0.024147727272727272]},{"type":"LINE","from":[0.21448863636363638,-0.024147727272727272],"to":[0.21306818181818182,-0.02556818181818182]},{"type":"LINE","from":[0.21306818181818182,-0.02556818181818182],"to":[0.09517045454545454,-0.026988636363636364]},{"type":"LINE","from":[0.09517045454545454,-0.026988636363636364],"to":[0.09517045454545454,-0.109375]},{"type":"LINE","from":[0.09517045454545454,-0.109375],"to":[0.22869318181818182,-0.11079545454545454]},{"type":"LINE","from":[0.22869318181818182,-0.11079545454545454],"to":[0.23011363636363638,-0.11221590909090909]},{"type":"LINE","from":[0.23011363636363638,-0.11221590909090909],"to":[0.23011363636363638,-0.16193181818181818]},{"type":"LINE","from":[0.23011363636363638,-0.16193181818181818],"to":[0.22869318181818182,-0.16335227272727273]},{"type":"LINE","from":[0.22869318181818182,-0.16335227272727273],"to":[0.036931818181818184,-0.16335227272727273]},{"type":"LINE","from":[0.036931818181818184,-0.16335227272727273],"to":[0.036931818181818184,0.16051136363636365]}]}]},false,true);
+  setGenerationControls({"shape":"Custom","points":5,"radialRays":16,"start":"#fad5d2","middle":"#edb7b3","end":"#d60015","colorMode":"Three","monochromeProgressive":true,"paletteCenter":0.9,"initialScale":74.4,"scaleFactor":1.015,"rotation":0,"lineWidth":5,"stroke":"Solid","strokeProportional":true,"intensity":100,"mode":"Forward","delay":5,"geometryAngle":108});
+  C.mode.value='Forward';
+  q('accumulate').checked=true;
+  await go();
+  labels();
+
+  /* RC4 — portrait framing: the complete composition must fit a phone without rotation. */
+  const welcomePortrait=mobileLayoutQuery.matches&&window.matchMedia('(orientation: portrait)').matches;
+  const welcomeScale=welcomePortrait?0.16:0.25;
+  C.observer.value=String(-Math.log10(welcomeScale));
+  resetZoomFocus();
+  applyObserver();
+  welcomeMessage.textContent='One shape. Infinite possibilities.';
+  welcomeMessage.style.color='#174f35';
+  welcomeMessage.style.fontWeight='600';
+  welcomeMessage.style.textShadow='0 0 3px rgba(245,255,240,.85), 0 0 14px rgba(35,110,66,.32)';
+  await new Promise(r=>setTimeout(r,800));
+  welcomeMessage.classList.add('visible');
+  await new Promise(r=>setTimeout(r,2800));
+  welcomeMessage.classList.remove('visible');
+  await new Promise(r=>setTimeout(r,450));
+  q('accumulate').checked=false;
   welcomeExplore.classList.add('visible');
   document.body.classList.add('welcome-explore');
 }
-
 welcomeExplore.onclick=()=>{
   welcomeExplore.classList.remove('visible');
   welcomeSecondScene.classList.remove('visible');
@@ -2934,12 +3249,47 @@ welcomeExplore.onclick=()=>{
   document.body.classList.remove('welcome-mode','welcome-explore');
   welcomeOverlay.setAttribute('aria-hidden','true');
   q('panel').classList.remove('hidden');
-  C.observer.value=String(-Math.log10(0.5));
+  /* Keep the artwork framed on touch devices; desktop retains the established 0.50x view. */
+  const mobileExploreScale=mobileLayoutQuery.matches?(window.matchMedia('(orientation: portrait)').matches?0.18:0.30):0.5;
+  C.observer.value=String(-Math.log10(mobileExploreScale));
   resetZoomFocus();
   applyObserver();
 };
-
 q('toggle').onclick=()=>q('panel').classList.toggle('hidden');
+// Mobile header + bottom-sheet navigation; desktop panel behavior remains unchanged.
+const mobilePanel=q('panel'), mobileNav=q('mobileNav'), mobileHeader=q('mobileHeader');
+const mobileBrand=mobilePanel.querySelector('.brand'), mobileBrandHome=mobilePanel.querySelector('.panel-section');
+const mobileLayoutQuery=window.matchMedia('(max-width:700px) and (hover:none)');
+function placeBrandForViewport(){
+  if(mobileLayoutQuery.matches){if(mobileBrand.parentElement!==mobileHeader)mobileHeader.appendChild(mobileBrand);}
+  else if(mobileBrand.parentElement!==mobilePanel){mobilePanel.insertBefore(mobileBrand,mobileBrandHome);}
+}
+placeBrandForViewport();
+if(mobileLayoutQuery.addEventListener)mobileLayoutQuery.addEventListener('change',placeBrandForViewport);else mobileLayoutQuery.addListener(placeBrandForViewport);
+let lastMobileTarget='panelSection01';
+function mobileCloseSheet(){mobilePanel.classList.remove('mobile-open');document.body.classList.remove('mobile-sheet-open');mobileNav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));}
+function mobileOpenTarget(target){
+  lastMobileTarget=target;
+  const sections=[...mobilePanel.querySelectorAll('.panel-section')];
+  sections.forEach(section=>section.classList.remove('mobile-visible'));
+  if(target==='more'){
+    sections.slice(3).forEach(section=>section.classList.add('mobile-visible'));
+    q('mobileSheetTitle').textContent='UNIVERSE · SUPERPOSITION · SAVE';
+  }else{
+    const section=q(target);if(section)section.classList.add('mobile-visible');
+    const heading=section?.querySelector('.section-heading');
+    q('mobileSheetTitle').textContent=heading?.innerText.replace(/\s+/g,' ').trim()||'GENESIS CONTROLS';
+  }
+  mobilePanel.classList.add('mobile-open');document.body.classList.add('mobile-sheet-open');
+  mobileNav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mobileTarget===target));
+}
+mobileNav.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+  const target=button.dataset.mobileTarget;
+  if(target==='more'&&button.classList.contains('active')&&mobilePanel.classList.contains('mobile-open')){mobileCloseSheet();return;}
+  mobileOpenTarget(target);
+}));
+q('mobileSheetClose').addEventListener('click',mobileCloseSheet);
+q('mobilePanelToggle').addEventListener('click',toggleBridgeOrPanel);
 
 primitiveEditorButton.onclick=openPrimitiveEditor;
 q('primitiveLineMode').onclick=()=>primitiveSetMode('LINE');
@@ -3029,5 +3379,6 @@ document.addEventListener('keydown', function(event) {
 });
 */
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
