@@ -402,6 +402,67 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   #mobileNav{height:52px}
 }
 
+
+/* GENESIS 1.0 — Desktop brand header refinement */
+@media (min-width:701px){
+  .brand{position:relative;align-items:flex-start}
+  .brandIdentity{padding-right:76px}
+  #brandActions{
+    grid-template-columns:max-content max-content;
+    grid-template-rows:auto auto;
+    justify-content:center;
+    align-items:center;
+    column-gap:8px;
+    row-gap:6px;
+  }
+  #brandActions button#surpriseMe{
+    grid-column:1;grid-row:1;justify-self:end;
+    font-size:14px!important;font-weight:800!important;
+    letter-spacing:.055em;padding:8px 13px!important;
+    min-height:34px;border-color:#555;
+    background:linear-gradient(180deg,rgba(48,48,48,.96),rgba(12,12,12,.96));
+    box-shadow:0 0 0 1px rgba(255,255,255,.035),0 2px 8px rgba(0,0,0,.24);
+  }
+  #brandActions button#surpriseMe .surprise-emoji{font-size:16px;line-height:1;margin-right:6px;vertical-align:-1px}
+  #brandActions button#clearCanvasQuick{
+    grid-column:2;grid-row:1;justify-self:start;
+    font-size:8px!important;font-weight:600!important;
+    letter-spacing:.055em;padding:6px 9px!important;opacity:.68;
+  }
+  #brandActions a[href^="manual"]{
+    grid-column:1;grid-row:2;justify-self:end;
+    font-size:8px;letter-spacing:.045em;padding:5px 9px;
+  }
+  #brandActions #aboutOpen{
+    grid-column:2;grid-row:2;justify-self:start;
+    font-size:8px!important;letter-spacing:.045em;padding:5px 9px;
+    opacity:.72;
+  }
+  #brandActions #genesisLanguageWrap{
+    position:absolute;top:0;right:0;
+    grid-column:auto;grid-row:auto;
+    display:none!important;
+  }
+  #genesisLanguageDesktop{
+    position:absolute;top:0;right:0;
+    display:flex;align-items:center;gap:0;
+    padding:3px;border:1px solid #383838;border-radius:9px;
+    background:rgba(8,8,8,.78);
+  }
+  #genesisLanguageDesktop button{
+    border:0;border-radius:6px;background:transparent;
+    color:#aaa;padding:5px 7px;font:700 9px/1 Arial,sans-serif;
+    letter-spacing:.04em;cursor:pointer;min-width:27px;
+  }
+  #genesisLanguageDesktop button[aria-pressed="true"]{
+    color:#fff;background:#353535;box-shadow:inset 0 0 0 1px #505050;
+  }
+}
+@media (max-width:700px){
+  #genesisLanguageDesktop{display:none!important}
+  #brandActions button#surpriseMe .surprise-emoji{font-size:14px;margin-right:4px}
+}
+
 </style>
 
 <!--
@@ -437,7 +498,7 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
     </div>
     <div class="brandIdentity"><h1>GENESIS 1.0</h1><div class="sub">FROM GEOMETRY TO ART</div><div class="brandDescriptor">A GENERATIVE ART ENGINE</div><div class="brandMotto">One shape. Infinite possibilities.</div></div>
     <div id="brandActions">
-      <button id="surpriseMe" title="Let GENESIS choose a controlled random configuration."><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4h2.5l5 8H14"/><path d="M4 12h2.5l1.6-2.55"/><path d="M11 4h3"/><path d="M12 2.5L14 4l-2 1.5"/><path d="M12 10.5L14 12l-2 1.5"/></svg>SURPRISE ME</button>
+      <button id="surpriseMe" title="Let GENESIS choose a controlled random configuration."><span class="surprise-emoji" aria-hidden="true">🤩</span>SURPRISE ME</button>
       <button id="clearCanvasQuick" type="button" title="Clear the current canvas and start fresh">CLEAR CANVAS</button>
       <a href="manual.html" target="_blank" rel="noopener" title="Help · H">HELP · H</a>
       <button id="aboutOpen" type="button" title="About GENESIS">ABOUT</button>

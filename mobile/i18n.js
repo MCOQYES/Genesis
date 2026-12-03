@@ -180,8 +180,22 @@
       ? 'display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:0 0 12px;font-size:11px;opacity:.8'
       : 'display:flex;align-items:center;gap:4px;font-size:9px;opacity:.8;white-space:nowrap;margin:0;min-width:0';
     wrap.innerHTML = '<span>LANG</span><select id="genesisLanguage" aria-label="Language"><option value="en">EN</option><option value="es">ES</option></select>';
-    if (page === 'manual') host.insertBefore(wrap, host.firstChild); else host.appendChild(wrap);
-    wrap.querySelector('select').addEventListener('change', e => setLanguage(e.target.value));
+    if (page === 'manual') {
+      host.insertBefore(wrap, host.firstChild);
+      wrap.querySelector('select').addEventListener('change', e => setLanguage(e.target.value));
+    } else {
+      host.appendChild(wrap);
+      const desktop = document.createElement('div');
+      desktop.id = 'genesisLanguageDesktop';
+      desktop.setAttribute('role', 'group');
+      desktop.setAttribute('aria-label', 'Language / Idioma');
+      desktop.innerHTML = '<button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>';
+      const brand = document.querySelector('.brand');
+      if (brand) brand.appendChild(desktop);
+      desktop.querySelectorAll('button[data-lang]').forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.lang));
+      });
+    }
   }
   function setLanguage(language) {
     const lang = language === 'es' ? 'es' : 'en';
@@ -199,6 +213,9 @@
     document.documentElement.lang = lang;
     const select = document.getElementById('genesisLanguage');
     if (select) select.value = lang;
+    document.querySelectorAll('#genesisLanguageDesktop button[data-lang]').forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false');
+    });
     if (lang === 'es') {
       translateElement(document.body);
       if (page === 'manual') {
