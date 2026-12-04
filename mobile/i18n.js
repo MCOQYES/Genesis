@@ -38,7 +38,7 @@
       'LAYERS 0':'CAPAS 0','Accumulate generations':'Acumular generaciones','UNDO':'DESHACER','CLEAR':'LIMPIAR',
       'PERSISTENCE':'PERSISTENCIA','EXPORT CONFIG':'EXPORTAR CONFIG.','IMPORT CONFIG':'IMPORTAR CONFIG.',
       'EXPORT IMAGE':'EXPORTAR IMAGEN','RESET':'RESTABLECER','HELP · H':'AYUDA · H',
-      'SURPRISE ME':'SORPRÉNDEME','FROM GEOMETRY TO ART':'DE LA GEOMETRÍA AL ARTE','A GENERATIVE ART ENGINE':'UN MOTOR DE ARTE GENERATIVO','One shape. Infinite possibilities.':'Una forma. Infinitas posibilidades.','PRIMITIVE EDITOR':'EDITOR DE PRIMITIVAS',
+      'SURPRISE ME':'SORPRÉNDEME','Starting Genesis…':'Iniciando GENESIS…','FROM GEOMETRY TO ART':'DE LA GEOMETRÍA AL ARTE','A GENERATIVE ART ENGINE':'UN MOTOR DE ARTE GENERATIVO','One shape. Infinite possibilities.':'Una forma. Infinitas posibilidades.','PRIMITIVE EDITOR':'EDITOR DE PRIMITIVAS',
       'Click to place the first point.':'Haz clic para colocar el primer punto.',
       'LINE':'LÍNEA','ARC':'ARCO','NEW PATH':'NUEVO TRAZADO','CLOSE PATH':'CERRAR TRAZADO',
       'REMOVE PATH':'ELIMINAR TRAZADO','USE PRIMITIVE':'USAR PRIMITIVA','CANCEL':'CANCELAR',
