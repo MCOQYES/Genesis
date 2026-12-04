@@ -16,7 +16,7 @@
     },
     es: {
       'ABOUT':'ACERCA DE','About GENESIS':'Acerca de GENESIS','Close About':'Cerrar Acerca de',
-      'GENESIS 1.0 · A GENERATIVE ART ENGINE':'GENESIS 1.0 · UN MOTOR DE ARTE GENERATIVO',
+      'GENESIS 1.0 · GENERATIVE ENGINE':'GENESIS 1.0 · MOTOR GENERATIVO',
       'BRING YOUR SHAPE · EXPLORE INFINITE POSSIBILITIES':'TRAE TU GEOMETRÍA · EXPLORA POSIBILIDADES INFINITAS',
       'GENESIS transforms geometry into evolving visual compositions. Through repetition, scale, rotation and colour, simple forms become unexpected structures — each generation opening a new possibility.':'GENESIS transforma la geometría en composiciones visuales en evolución. Mediante la repetición, la escala, la rotación y el color, las formas simples se convierten en estructuras inesperadas: cada generación abre una nueva posibilidad.',
       'Bring a shape. Bring a symbol. Bring a pattern.':'Trae una forma. Trae un símbolo. Trae un patrón.',
@@ -38,7 +38,7 @@
       'LAYERS 0':'CAPAS 0','Accumulate generations':'Acumular generaciones','UNDO':'DESHACER','CLEAR':'LIMPIAR',
       'PERSISTENCE':'PERSISTENCIA','EXPORT CONFIG':'EXPORTAR CONFIG.','IMPORT CONFIG':'IMPORTAR CONFIG.',
       'EXPORT IMAGE':'EXPORTAR IMAGEN','RESET':'RESTABLECER','HELP · H':'AYUDA · H',
-      'SURPRISE ME':'SORPRÉNDEME','Starting Genesis…':'Iniciando GENESIS…','FROM GEOMETRY TO ART':'DE LA GEOMETRÍA AL ARTE','A GENERATIVE ART ENGINE':'UN MOTOR DE ARTE GENERATIVO','One shape. Infinite possibilities.':'Una forma. Infinitas posibilidades.','PRIMITIVE EDITOR':'EDITOR DE PRIMITIVAS',
+      'SURPRISE ME':'SORPRÉNDEME','Starting Genesis…':'Iniciando GENESIS…','FROM GEOMETRY TO ART':'DE LA GEOMETRÍA AL ARTE','GENERATIVE ENGINE':'MOTOR GENERATIVO','One shape. Infinite possibilities.':'Una forma. Infinitas posibilidades.','PRIMITIVE EDITOR':'EDITOR DE PRIMITIVAS',
       'Click to place the first point.':'Haz clic para colocar el primer punto.',
       'LINE':'LÍNEA','ARC':'ARCO','NEW PATH':'NUEVO TRAZADO','CLOSE PATH':'CERRAR TRAZADO',
       'REMOVE PATH':'ELIMINAR TRAZADO','USE PRIMITIVE':'USAR PRIMITIVA','CANCEL':'CANCELAR',
