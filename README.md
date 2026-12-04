@@ -1,103 +1,74 @@
-# GENESIS 0.9 — BRING YOUR SHAPE
+# GENESIS 1.0 — FROM GEOMETRY TO ART
 
-### A generative art engine. Bring your shape. Explore infinite possibilities.
+**A generative engine. One shape. Infinite possibilities.**
 
-[**▶ Explore GENESIS**](https://mcoqyes.github.io/Genesis/)
+[**▶ Open GENESIS**](https://mcoqyes.github.io/Genesis/)
 
-![GENESIS — Bring Your Shape](assets/genesis-preview.jpg)
+GENESIS is an independent generative-art engine created by **MCO with ASTER**. It transforms geometry into evolving visual compositions through repetition, scale, rotation, colour and controlled variation.
 
----
+Create a primitive, choose a built-in shape, or bring your own geometry. Then generate, explore, combine layers and discover unexpected forms.
 
-## What is GENESIS?
+## What you can do
 
-GENESIS is a generative art engine that transforms geometry into evolving visual compositions.
+- **Generate** — transform built-in and custom geometry into evolving compositions.
+- **Create primitives** — draw paths using lines and arcs in the built-in editor.
+- **Bring your shape** — import SVG, PNG or JPG artwork as a GENESIS Custom Primitive.
+- **Shape the appearance** — work with gradients, alternate and three-colour palettes, monochrome, spectrum, strokes and intensity.
+- **Explore the universe** — use the Observer, natural zoom, GO and WARP/ENGAGE.
+- **Build superpositions** — accumulate generations, inspect layers, undo or clear.
+- **Choose a background** — stars, a solid colour, your own image or the bundled Christmas theme.
+- **Save your work** — export/import JSON configurations and export the canvas as a PNG image.
+- **Work across screens** — use the desktop workspace or the mobile navigation and controls.
 
-It starts with a simple idea: take a shape, apply geometric transformations, and let repetition, scale, rotation, and color create something unexpected.
-
-With GENESIS, you are not limited to predefined shapes. You can create your own primitives or bring external geometry into the engine.
-
-**Bring a shape. Bring a symbol. Bring a pattern.**
-
-## Bring Your Shape
-
-GENESIS 0.9 introduces a new way to create: import your own visual material and let GENESIS interpret it.
-
-Supported formats:
-
-- **SVG** — vector geometry.
-- **PNG** — raster images.
-- **JPG** — raster images.
-
-Imported artwork could be interpreted and converted into a GENESIS Custom Primitive, ready to be used by the generative engine.
-
-Raster images are first converted into vector geometry before interpretation.
-
-## Features
-
-- **Generative Engine** — explore geometry through repetition, scaling and rotation.
-- **Custom Primitives** — create your own shapes using the built-in editor.
-- **Bring Your Shape** — import SVG, PNG and JPG artwork.
-- **Strokes & Colors** — experiment with solid, dashed and dotted strokes, gradients and color variations.
-- **Superposition** — combine generated compositions into richer visual structures.
-- **WARP** — travel through the geometry and explore its depth.
-- **Creative Environment** — work with different backgrounds, natural zoom and controlled randomization through *Surprise Me*.
-
-## Getting Started
+## Getting started
 
 1. Open [GENESIS](https://mcoqyes.github.io/Genesis/).
-2. Explore the initial composition.
-3. Open the panel to experiment with the available settings.
-4. Generate, randomize and explore.
-5. Use **BRING YOUR SHAPE** to import your own artwork.
+2. Explore the opening composition, then choose **Explore & Create your own Genesis**.
+3. Select a shape or create/import a Custom Primitive.
+4. Adjust Appearance and Generation settings.
+5. Select **GENERATE**. Use **SURPRISE ME** when you want GENESIS to choose a controlled random configuration.
+6. Explore the result, choose a universe background, and optionally accumulate more generations.
+7. Export your configuration or image when you want to keep a result.
 
-No installation or programming knowledge is required.
+No installation or programming knowledge is required. Raster-image tracing for PNG/JPG imports loads ImageTracerJS from a CDN and therefore requires an internet connection when that library is first needed.
 
-## Keyboard Shortcuts — GePaRaHe
-
-GENESIS includes four handy keyboard shortcuts:
+## Keyboard shortcuts — GePaRaHe
 
 | Key | Action |
 |:---:|---|
-| **G** | Generate using the current settings |
-| **P** | Toggle the control panel |
-| **R** | Randomize — Surprise Me |
-| **H** | Open Help / Manual |
+| **G** | Generate with the current settings |
+| **P** | Show or hide the controls / mobile control sheet |
+| **R** | Surprise Me — choose a controlled random configuration and generate |
+| **H** | Open the user manual |
+| **Ctrl/Cmd + S** | Export the current configuration |
+| **Ctrl/Cmd + Z** | Undo the last generation; in the Primitive Editor, undo the last edit |
 
-Remember: **Ge-Pa-Ra-He** — Generate, Panel, Randomize, Help.
-
-## Explore & Create
-
-GENESIS is an invitation to experiment. Start with a simple primitive, bring your own geometry, or let the engine surprise you.
-
-There is no single intended result. Every generation offers a chance to discover a new visual possibility.
+**GePaRaHe** — Generate, Panel, Randomize, Help.
 
 ## Documentation
 
-For a detailed guide to GENESIS, including its controls, settings and features, visit the **[GENESIS User Manual](manual.html)**.
+See the [GENESIS 1.0 User Manual](manual.html) for the controls, Primitive Editor, import workflow, backgrounds, superposition, persistence and WARP.
 
-## Roadmap
 
-GENESIS continues to evolve.
+## Resumen en español
 
-The next milestone, **1.0**, will focus on refinement and a more comfortable experience across different screen sizes, including mobile devices.
+**GENESIS** es un motor generativo de arte creado por **MCO con ASTER**. Transforma geometría en composiciones visuales mediante repetición, escala, rotación, color y variación controlada.
 
-## Credits
+Puedes elegir formas integradas, crear tus propias primitivas o importar geometría SVG, PNG y JPG. Después puedes generar, explorar, combinar capas, elegir fondos y exportar configuraciones o imágenes.
 
-**Created by MCO with ASTER.**
+La interfaz está preparada para escritorio y móvil, con idiomas inglés y español. Consulta el [Manual de usuario de GENESIS 1.0](manual.html) para conocer los controles y flujos de trabajo.
 
-GENESIS is an independent creative project exploring the intersection of geometry, generative systems, and visual expression.
+**DE LA GEOMETRÍA AL ARTE · MOTOR GENERATIVO**  
+*Una forma. Infinitas posibilidades.*
 
-## Contact & Collaboration
+## Identity and credits
 
-Ideas, feedback, and collaboration are welcome.
+**FROM GEOMETRY TO ART**  
+**A GENERATIVE ENGINE**  
+*One shape. Infinite possibilities.*
 
-**Email:** [GenesisArt@proton.me](mailto:GenesisArt@proton.me)
+Created by **MCO with ASTER**. GENESIS is an independent creative project exploring the intersection of geometry, generative systems and visual expression.
 
-## Ownership & License
+**Copyright © 2026 MASTRO Inc. All rights reserved.** GENESIS is proprietary software. Third-party components and assets remain subject to their respective licenses and terms.
 
-Copyright © 2026 MASTRO Inc. All rights reserved.
-
-GENESIS is proprietary software. Its source code, original architecture, visual identity, documentation, and associated intellectual property are protected by the terms stated in [LICENSE.txt](LICENSE.txt).
-
-Third-party components and assets remain subject to their respective licenses and terms.
-
+Ideas, feedback and collaboration: **GenesisArt@proton.me**
