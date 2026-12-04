@@ -464,6 +464,61 @@ body.welcome-explore #welcomeOverlay{pointer-events:auto}
   #genesisLanguageDesktop{display:none!important}
   #brandActions button#surpriseMe .surprise-emoji{font-size:14px;margin-right:4px}
 }
+
+/* RC11: stable desktop header grid — identical geometry in EN and ES */
+@media (min-width:701px){
+  .brand{
+    display:grid!important;
+    grid-template-columns:44px minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-items:start;
+    column-gap:10px;
+    row-gap:7px;
+    margin-bottom:10px;
+    position:relative;
+    flex-wrap:initial;
+  }
+  .brand>.mark{grid-column:1;grid-row:1;align-self:start}
+  .brand>.brandIdentity{
+    grid-column:2;grid-row:1;min-width:0;
+    padding-right:76px;
+  }
+  .brand>#brandActions{
+    grid-column:1 / -1;grid-row:2;
+    width:100%;min-width:0;flex:none;margin:0;
+    display:grid;
+    grid-template-columns:repeat(3,max-content);
+    grid-template-rows:auto auto;
+    justify-content:center;
+    align-items:center;
+    column-gap:7px;
+    row-gap:6px;
+  }
+  #brandActions button#surpriseMe{
+    grid-column:1 / 4;grid-row:1;justify-self:center;
+    font-size:11px!important;font-weight:750!important;
+    letter-spacing:.045em;padding:7px 12px!important;
+    min-height:30px;line-height:1.05;
+  }
+  #brandActions button#clearCanvasQuick{
+    grid-column:1;grid-row:2;justify-self:center;
+    font-size:8px!important;font-weight:550!important;
+    letter-spacing:.035em;padding:5px 8px!important;
+    min-height:25px;opacity:.68;white-space:nowrap;
+  }
+  #brandActions a[href^="manual"]{
+    grid-column:2;grid-row:2;justify-self:center;
+    font-size:8px;letter-spacing:.035em;padding:5px 8px;
+    min-height:25px;white-space:nowrap;
+  }
+  #brandActions #aboutOpen{
+    grid-column:3;grid-row:2;justify-self:center;
+    font-size:8px!important;letter-spacing:.035em;
+    padding:5px 8px;min-height:25px;opacity:.72;white-space:nowrap;
+  }
+  #genesisLanguageDesktop{top:0;right:0}
+}
+
 </style>
 
 <!--
