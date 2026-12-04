@@ -3,121 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="GENESIS 1.0 user manual — a generative engine from geometry to art.">
-<title>GENESIS 1.0 — User Manual</title>
+<title>GENESIS 0.9 — BRING YOUR SHAPE · Manual</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#070707;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:820px;margin:auto;padding:28px 30px 42px}h1{margin:0;font-size:27px;letter-spacing:.12em}
-.sub{font-size:11px;letter-spacing:.15em;opacity:.55;margin:4px 0 22px}
-h2{font-size:13px;letter-spacing:.1em;margin:23px 0 8px;color:#f0f0f0}
-p,li{font-size:13px;line-height:1.55;color:#d0d0d0}ul,ol{margin:7px 0;padding-left:22px}li+li{margin-top:4px}
-.box{border:1px solid #333;border-radius:9px;padding:12px 14px;margin-top:9px;background:#101010}
-.warp{border-color:#465b78}.primitive{border-color:#4d4268}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid #2b2b2b;vertical-align:top}th{opacity:.7;font-weight:600}
-code,.kbd{font:12px ui-monospace,Consolas,monospace;border:1px solid #444;border-radius:4px;padding:1px 5px;background:#151515}
-a{color:#ddd}footer{margin-top:28px;font-size:10px;opacity:.45;letter-spacing:.04em}
-@media(max-width:600px){main{padding:20px 17px 32px}h1{font-size:22px}p,li{font-size:12px}table{font-size:11px}th,td{padding:6px 5px}}
+*{box-sizing:border-box}body{margin:0;background:#070707;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:780px;margin:auto;padding:28px 30px}h1{margin:0;font-size:25px;letter-spacing:.12em}.sub{font-size:11px;letter-spacing:.15em;opacity:.5;margin:3px 0 20px}h2{font-size:13px;letter-spacing:.1em;margin:18px 0 6px}p,li{font-size:13px;line-height:1.45}ul{margin:5px 0;padding-left:20px}.box{border:1px solid #333;border-radius:9px;padding:11px 13px;margin-top:9px;background:#101010}.warp{border-color:#465b78}.primitive{border-color:#4d4268}.kbd{font:12px ui-monospace,Consolas,monospace;border:1px solid #444;border-radius:4px;padding:1px 5px;background:#151515}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #2b2b2b;vertical-align:top}th{opacity:.7;font-weight:500}code{font:12px ui-monospace,Consolas,monospace;background:#151515;border-radius:4px;padding:1px 4px}footer{margin-top:22px;font-size:10px;opacity:.4}
 </style>
 </head>
-<body><main>
-<h1>GENESIS 1.0</h1>
-<div class="sub">FROM GEOMETRY TO ART · USER MANUAL</div>
-<div class="box"><b>What is GENESIS?</b><br>GENESIS is a generative engine that transforms geometry into evolving visual compositions. Repetition, scale, rotation and colour turn simple shapes into unexpected structures. Start with a built-in shape, create a Primitive, or bring your own geometry.</div>
+<body>
+<main>
+<h1>GENESIS 0.9</h1>
+<div class="sub">BRING YOUR SHAPE · QUICK MANUAL</div>
+<div class="box"><b>What is Genesis 0.9?</b><br>Genesis 0.9 lets the generator work with <b>your own external geometry</b>. Bring an SVG, PNG or JPG; Genesis interprets or traces it, converts it into its own Custom Primitive model, and then uses the existing generation engine. You can also create, refine, precisely place, curve and move Primitives directly in Genesis.</div>
 
-<h2>01 · QUICK START</h2>
-<ol>
-<li>Explore the opening composition and select <b>Explore &amp; Create your own Genesis</b>.</li>
-<li>Choose a shape in <b>SHAPE</b>, or use <b>CREATE PRIMITIVE</b> or <b>BRING YOUR SHAPE</b>.</li>
-<li>Adjust colours, strokes and scale in <b>APPEARANCE</b>.</li>
-<li>Choose a generation mode and press <b>GENERATE</b>.</li>
-<li>Use the Observer to zoom, <b>GO</b> to travel through the result, or <b>ENGAGE</b> to enter WARP.</li>
-<li>Choose a background and use <b>SUPERPOSITION</b> to accumulate generations when desired.</li>
-</ol>
+<h2>OWNERSHIP · IDENTITY</h2>
+<div class="box"><b>GENESIS</b> is an original generative-art engine created by <b>MCO with ASTER</b>. The software, original architecture, implementation and visual language are proprietary to <b>MASTRO Inc.</b><br><br><b>© 2026 MASTRO Inc. All rights reserved.</b><br><br>The small symbol used in the interface is the <b>GENESIS Mark</b>: a visual identity derived from the project's own generative vocabulary.</div>
 
-<h2>02 · SHAPE</h2>
-<p>Choose a built-in shape such as Triangle, Square, Circle, Star or Radial. Some shapes expose additional controls such as Points, Rays or Angle.</p>
-<div class="box primitive"><b>CREATE PRIMITIVE</b> opens the built-in editor. A Primitive is one or more ordered 2D paths in canonical space <code>[-1,+1] × [-1,+1]</code>. Paths can contain straight LINE segments and ARC segments.</div>
-<p><b>BRING YOUR SHAPE</b> imports SVG, PNG or JPG artwork and converts it into a GENESIS Custom Primitive. SVG geometry is interpreted directly. PNG and JPG images are traced in the browser using ImageTracerJS before they are interpreted as geometry.</p>
-
-<h2>03 · APPEARANCE</h2>
-<table><tr><th>Control</th><th>Purpose</th></tr>
-<tr><td>Start / Middle / End</td><td>Set the palette colours. Middle is used by Three Colors mode.</td></tr>
-<tr><td>Color Mode</td><td>Gradient, Alternate, Three Colors, Monochrome or Spectrum.</td></tr>
-<tr><td>Progressive</td><td>In Monochrome mode, progressively moves from white toward the selected colour.</td></tr>
-<tr><td>Palette Center</td><td>Moves the visual centre of the gradient transition.</td></tr>
-<tr><td>Initial Scale / Scale Factor</td><td>Set the starting size and the scale progression between generated figures.</td></tr>
-<tr><td>Rotation</td><td>Controls the progressive rotation of successive figures.</td></tr>
-<tr><td>Line Width / Stroke</td><td>Set line thickness and Solid, Dashed or Dotted rendering.</td></tr>
-<tr><td>Proportional</td><td>When available for dashed/dotted strokes, scales dash and dot spacing with each generation.</td></tr>
-<tr><td>Intensity</td><td>Adjusts perceived colour strength without changing the underlying geometry.</td></tr></table>
-
-<h2>04 · GENERATION &amp; OBSERVER</h2>
+<h2>0.9 · BRING YOUR SHAPE</h2>
+<div class="box primitive"><b>BRING YOUR SHAPE</b> accepts <b>SVG, PNG and JPG</b> through one import action. SVG files are interpreted as geometry; raster images are traced in the browser with ImageTracerJS, converted to SVG, and passed through the same ASTER SVG interpreter. The result becomes a <b>Custom Primitive</b> and is generated by Genesis itself.</div>
 <ul>
-<li><b>Mode — Static:</b> creates a completed, non-animated generation.</li>
-<li><b>Mode — Forward:</b> draws the generation progressively.</li>
-<li><b>Mode — Repeat:</b> repeatedly generates the composition.</li>
-<li><b>Mode — Breath:</b> animates the generation in and out.</li>
-<li><b>Delay</b> controls the timing between generated figures in animated modes.</li>
-<li><b>Observer — NEAR / FAR</b> changes the view scale. On desktop, natural zoom is also available with the mouse wheel.</li>
+<li><b>SVG</b> — supported paths and basic geometry are interpreted and normalized into Genesis canonical space.</li>
+<li><b>PNG / JPG</b> — ImageTracerJS converts raster artwork into vector paths before interpretation.</li>
+<li><b>Custom Primitive</b> — imported geometry enters the same Primitive model used by the native editor.</li>
+<li><b>One workflow</b> — use the single <b>BRING YOUR SHAPE</b> button for all three file types.</li>
 </ul>
-<p><b>GO</b> travels through the generated universe. <b>ENGAGE</b> enters WARP, where the Bridge controls are hidden so the visual universe can fill the screen. Press <b>P</b> to restore the controls.</p>
-<div class="box warp"><b>WARP and accumulated layers:</b> entering WARP may clear the current superposition. GENESIS warns before proceeding. Export the configuration first if you want to preserve the current layered state.</div>
+<div class="box">Genesis learns to interpret external geometry. SVG is simply the first dialect.</div>
 
-<h2>05 · YOUR UNIVERSE</h2>
-<ul>
-<li><b>STARS</b> — the starfield background.</li>
-<li><b>COLOR</b> — choose a solid background colour.</li>
-<li><b>IMAGE</b> — load an image from your device as the background.</li>
-<li><b>CHRISTMAS</b> — use the bundled seasonal wallpaper, with a portrait image for mobile and a wide image for desktop.</li>
-</ul>
-<p>Backgrounds are visual presentation layers; they do not participate in the generated geometry.</p>
+<h2>0.9 · OPENING EXPERIENCE</h2>
+<ul><li><b>Starting Génesis…</b> introduces the experience before the opening generation.</li><li>The opening scene uses a built-in Custom Primitive and the official yellow → orange → red three-colour configuration.</li><li><b>Explore &amp; Create your own Genesis</b> reveals the controls while preserving the generated opening scene.</li><li>The initial Observer view is <b>0.50× FAR</b>. You remain free to zoom and explore after generation.</li></ul>
 
-<h2>06 · SUPERPOSITION</h2>
-<p>Enable <b>Accumulate generations</b> to keep a new Static or Forward generation together with the existing composition. The layer counter shows the number of accumulated generations. Use <b>UNDO</b> to remove the most recent generation or <b>CLEAR</b> to clear the accumulated universe.</p>
-<p>Accumulation is available for Static and Forward modes. Repeat and Breath run as continuous modes and do not accumulate generations.</p>
+<h2>PRIMITIVE MODEL · FOUNDATION</h2>
+<div class="box primitive">A <b>Primitive</b> is one or more ordered 2D paths in canonical space <code>[-1,+1] × [-1,+1]</code>. Each path may be open or closed and may contain straight <b>LINE</b> segments or simple <b>ARC</b> segments.</div>
+<ul><li><b>Canonical space</b> — normalized 2D coordinates, centered on <code>(0,0)</code>.</li><li><b>Canonical scale</b> — the Primitive definition is independent of screen pixels, viewport size and output resolution.</li><li><b>Multiple paths</b> — a Primitive can contain more than one independent path.</li><li><b>LINE + ARC</b> — mixed segment types are supported in the same Primitive.</li></ul>
 
-<h2>07 · PERSISTENCE &amp; EXPORT</h2>
-<ul>
-<li><b>EXPORT CONFIG</b> downloads the current configuration as JSON, including settings, Custom Primitive geometry and superposition layers.</li>
-<li><b>IMPORT CONFIG</b> restores a previously exported JSON configuration.</li>
-<li><b>EXPORT IMAGE</b> exports the current canvas as a PNG image.</li>
-<li><b>RESET</b> restores the built-in starting configuration and the standard Space background.</li>
-</ul>
-<p>Custom Primitive geometry is also persisted locally by the browser after it is used. Local persistence is browser/device-specific; export a configuration when you need a portable backup.</p>
+<h2>0.6 · THE EVOLUTION</h2>
+<table><tr><th>Release</th><th>Capability</th></tr>
+<tr><td><b>0.6.1 · Primitive Foundation</b></td><td>Introduces the Primitive model and validation Primitives: Trapezoid and Parallelogram.</td></tr>
+<tr><td><b>0.6.2 · Primitive Editor</b></td><td>Create one or more user-defined paths directly in Genesis.</td></tr>
+<tr><td><b>0.6.3 · Editor Refinement</b></td><td>Discrete placement grid, arbitrary path removal and Undo/Ctrl-Z.</td></tr>
+<tr><td><b>0.6.4 · Precision Editor</b></td><td>Rulers, coordinate display and cursor crosshair improve precise placement.</td></tr>
+<tr><td><b>0.6.4.1 · Point Targeting</b></td><td>Existing points have generous hit targets and exact snapping for comfortable connections.</td></tr>
+<tr><td><b>0.6.5 · Curves / Arcs</b></td><td>Simple ARC geometry using <b>CENTER → START → END</b>, while keeping LINE as the basic straight segment.</td></tr>
+<tr><td><b>0.6.6 · MOVE</b></td><td>Drag a complete path to reposition it while preserving its internal geometry.</td></tr>
+<tr><td><b>0.6.7 · Persistence</b></td><td>Custom Primitives persist locally and are preserved by configuration export/import.</td></tr></table>
 
-<h2>08 · PRIMITIVE EDITOR</h2>
-<ul>
-<li><b>LINE</b> places straight segments by clicking points.</li>
-<li><b>ARC</b> uses three clicks: <b>CENTER → START → END</b>.</li>
-<li><b>NEW PATH</b> begins an independent path in the same Primitive.</li>
-<li><b>CLOSE PATH</b> closes the current path with a straight segment.</li>
-<li><b>REMOVE PATH</b> removes the selected path.</li>
-<li><b>USE PRIMITIVE</b> registers the geometry as the Custom shape.</li>
-<li><b>Undo / Ctrl-Z</b> reverses the most recent edit. Delete/Backspace removes the selected path.</li>
-</ul>
+<h2>CREATE · PRIMITIVE EDITOR</h2>
+<ul><li><b>CREATE PRIMITIVE</b> opens the editor.</li><li><b>LINE</b> creates straight segments by placing points.</li><li><b>ARC</b> creates an arc with three clicks: <b>CENTER → START → END</b>. The END click defines the final angle; Genesis keeps the arc on the radius established by START.</li><li><b>NEW PATH</b> begins an independent path inside the same Primitive.</li><li><b>CLOSE PATH</b> closes the current path with a final straight connection.</li><li><b>Undo / Ctrl-Z</b> removes the most recent point/segment while editing.</li><li><b>Remove Path</b> removes the selected path.</li><li><b>USE PRIMITIVE</b> registers the edited geometry as <b>Custom</b>.</li></ul>
 
-<h2>09 · SURPRISE ME</h2>
-<p><b>SURPRISE ME</b> selects a controlled random combination of built-in shapes, palettes, strokes and generation parameters, then starts a new generation. It does not replace or modify the saved Custom Primitive.</p>
+<h2>PRECISION · TARGETING</h2>
+<div class="box">The editor uses the canonical coordinate system <code>[-1,+1] × [-1,+1]</code>. Rulers, live X/Y coordinates, grid placement and point targets are visual aids only; they do not change the Primitive model.</div>
 
-<h2>10 · MOBILE WORKSPACE</h2>
-<p>On mobile, the bottom navigation opens the Shape, Appearance and Generate controls. <b>MORE</b> opens Universe, Superposition and Persistence. The controls appear in a compact sheet so the canvas remains visible. Tap the active navigation item or close control to dismiss the sheet.</p>
+<h2>MOVE · PATH</h2>
+<div class="box">Select a path and drag its line to move the whole path. Genesis keeps the path inside the canonical bounds and preserves its geometry. Point dragging remains available when you want to edit individual points instead.</div>
 
-<h2>11 · WELCOME EXPERIENCE</h2>
-<p>The seasonal opening uses the bundled Christmas background and presents two generated layers: a native seven-point golden star, followed by the red GENESIS lettering built from Custom Primitive geometry. The composition is generated by the GENESIS engine; it is not a flattened logo image.</p>
-<p>Select <b>Explore &amp; Create your own Genesis</b> to enter the workspace. The welcome composition is reframed for the editor without regenerating the artwork.</p>
+<h2>PRIMITIVE → GENERATION</h2>
+<table><tr><th>Control</th><th>Meaning</th></tr><tr><td><b>Primitive</b></td><td>The primordial geometry Genesis uses as the source of generation.</td></tr><tr><td><b>Initial Scale</b></td><td>The size at which the Primitive enters the generation engine.</td></tr><tr><td><b>Scale Factor</b></td><td>Controls how successive generated figures grow.</td></tr><tr><td><b>Rotation</b></td><td>Progressively rotates successive generations.</td></tr><tr><td><b>Line Width</b></td><td>Controls the thickness of the rendered geometry.</td></tr><tr><td><b>Intensity</b></td><td>Changes perceived colour strength without changing the geometry.</td></tr></table>
 
-<h2>12 · HELP &amp; KEYBOARD SHORTCUTS · GePaRaHe</h2>
-<table><tr><th>Key</th><th>Action</th></tr>
-<tr><td><span class="kbd">G</span></td><td>Generate using the current settings.</td></tr>
-<tr><td><span class="kbd">P</span></td><td>Show or hide the Bridge / mobile controls.</td></tr>
-<tr><td><span class="kbd">R</span></td><td>Run Surprise Me.</td></tr>
-<tr><td><span class="kbd">H</span></td><td>Open this manual.</td></tr>
-<tr><td><span class="kbd">Ctrl/Cmd + S</span></td><td>Export the current configuration.</td></tr>
-<tr><td><span class="kbd">Ctrl/Cmd + Z</span></td><td>Undo the last generation, or the last Primitive Editor edit.</td></tr>
-</table>
-<p><b>GePaRaHe</b> — Generate · Panel · Randomize · Help.</p>
+<h2>COLOUR</h2>
+<ul><li><b>Start / End</b> — beginning and ending colours.</li><li><b>Gradient</b> — continuous colour progression across generated figures.</li><li><b>Alternate</b> — alternates between Start and End.</li><li><b>Palette Center</b> — controls the visual centre of the Gradient transition.</li></ul>
 
-<h2>IDENTITY &amp; CREDITS</h2>
-<div class="box"><b>GENESIS</b> is an original generative engine created by <b>MCO with ASTER</b>.<br><br><b>FROM GEOMETRY TO ART</b><br><b>A GENERATIVE ENGINE</b><br><i>One shape. Infinite possibilities.</i><br><br>© 2026 MASTRO Inc. All rights reserved.</div>
-<footer>GENESIS 1.0 · USER MANUAL · MCO WITH ASTER · © 2026 MASTRO INC.</footer>
-</main><script src="i18n.js"></script></body></html>
+<h2>SUPERPOSITION</h2>
+<div class="box"><b>ACCUMULATE</b> lets a new generation coexist with the current universe. <b>LAYERS</b> shows accumulated generations. <b>UNDO</b> removes the most recent layer. <b>CLEAR</b> removes the accumulated universe without changing current parameter values.</div>
+
+<h2>PERSISTENCE · 0.6.7</h2>
+<div class="box"><b>Custom Primitive</b> is persisted locally in the browser after it is used. Reopening Genesis can recover the saved Custom geometry.<br><br><b>EXPORT CONFIG</b> saves the complete current configuration, including the Custom Primitive and superposition layers.<br><br><b>IMPORT CONFIG</b> restores the saved configuration and its Custom Primitive.<br><br>Genesis deliberately does <b>not</b> add a separate Shape Library or extra save/load buttons. Persistence belongs to the existing configuration workflow.</div>
+
+<h2>GENERATE · BEHAVIOUR</h2>
+<ul><li><b>Mode</b> — Static, Forward, Repeat or Breath.</li><li><b>Delay</b> — controls timing between generated figures in animated modes.</li><li><b>GENERATE</b> — builds the universe from current settings.</li></ul>
+
+<h2>EXPLORE · OBSERVER</h2><div class="box"><b>NEAR ↔ FAR</b> changes your view through the completed generated universe.</div>
+
+<h2>TRAVEL · GO vs ENGAGE</h2>
+<ul><li><b>GO</b> — travel normally toward the deepest, primordial part of the generated universe.</li><li><b>ENGAGE</b> — enter <b>WARP</b> and continue into the infinite mathematical sequence.</li></ul>
+<div class="box warp"><b>WARP EXPERIENCE</b><br>When WARP begins, the Bridge disappears so the universe fills the screen. Press <span class="kbd">G</span> to bring it back. If accumulated layers exist, ENGAGE warns before entering WARP because the current superposition may be discarded.</div>
+
+<h2>SPACE · BACKGROUND</h2>
+<ul><li><b>Space background</b> displays the bundled <b>space-background.jpg</b> behind the generated universe.</li><li>The background is decorative and does not participate in geometry or generation logic.</li></ul>
+
+<h2>WELCOME · TWO-ACT INTRODUCTION</h2>
+<div class="box"><b>Act I — The creation.</b> GENESIS opens with the official Custom Primitive generation on a pure black background, at <b>0.50× FAR</b>. The opening shows the geometry being generated by the engine.<br><br><b>Act II — The revelation.</b> The authored two-layer GENESIS composition appears with the Aster universe background. This is deliberately restored as a visual composition, not re-generated: its two completed layers are presented together as one artwork. Select <b>Explore &amp; Create your own Genesis</b> to enter the interactive workspace.</div>
+
+<h2>HELP & SHORTCUTS · GePaRaHe</h2>
+<div class="box"><b><span class="kbd">G</span></b> — Generate with the current settings.<br><b><span class="kbd">P</span></b> — show or hide the Panel; in WARP, restores the controls.<br><b><span class="kbd">R</span></b> — Randomize a controlled set of parameters and generate. The user's Custom Primitive is preserved.<br><b><span class="kbd">H</span></b> — open this manual.<br><b><span class="kbd">Ctrl/Cmd+S</span></b> — export the current configuration.<br><b><span class="kbd">Ctrl/Cmd+Z</span></b> — undo the last generation; in the Primitive Editor, undo the last point.</div>
+<div class="box"><b>Remember GePaRaHe:</b> Generate · Panel · Randomize · Help.</div>
+
+<h2>RESET</h2><p><b>RESET</b> restores the built-in Genesis starting configuration and the Space background. It does not delete external source files on your device.</p>
+
+<div class="box"><b>The 0.9 idea</b><br>Bring a shape. Bring a symbol. Bring a pattern. Genesis interprets the geometry and makes it part of its own generative universe.</div>
+
+<!-- ASTER EASTER EGG · 0.6 — A shape emerges from the dark. It grows. It becomes recognizable. It becomes Genesis. -->
+<footer>GENESIS 0.9 · BRING YOUR SHAPE · © 2026 MASTRO Inc. · MCO with ASTER</footer>
+</main><script src="i18n.js"></script>
+</body></html>

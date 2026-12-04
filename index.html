@@ -1,14 +1,14 @@
 <!doctype html>
 <!--
-  GENESIS 1.0 — FROM GEOMETRY TO ART
-  A generative engine created by MCO with ASTER.
+  GENESIS 0.9 — BRING YOUR SHAPE
+  Original generative-art engine created by MCO with ASTER.
   © 2026 MASTRO Inc. All rights reserved.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GENESIS 1.0 — FROM GEOMETRY TO ART</title>
+<title>GENESIS 0.9 — BRING YOUR SHAPE</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -1687,7 +1687,7 @@ const WARP_TRANSITION_MS = 520;
 function engageWarp(){
   if(!allowed())return;
   if(GENERATION_HISTORY.length>0){
-    const ok=window.confirm(GENESIS_I18N.t('WARP may clear the current superposition. Your accumulated layers will not be recoverable from the current state.\n\nConsider EXPORT CONFIG before continuing.\n\nContinue?'));
+    const ok=window.confirm('WARP may clear the current superposition. Your accumulated layers will not be recoverable from the current state.\n\nConsider EXPORT CONFIG before continuing.\n\nContinue?');
     if(!ok)return;
   }
   travel();
@@ -2338,7 +2338,7 @@ function usePrimitive(){
   const def={paths:cleanPaths};
   try{
     validatePrimitive(def);setCustomPrimitive(normalizePrimitive(def));closePrimitiveEditor();labels();
-  }catch(err){alert(GENESIS_I18N.t('primitive.useError',{message:err.message}));}
+  }catch(err){alert(`PRIMITIVE could not be used.\n\n${err.message}`);}
 }
 
 /*
@@ -2638,25 +2638,7 @@ function importSvgText(text,name='SVG'){
   return {paths:def.paths.length,source:name,removedFrames:cleaned.removedFrames,removedDegenerate:cleaned.removedDegenerate,removedBackground:cleaned.removedBackground,cleanedPoints:cleaned.cleanedPoints};
 }
 function importSvgFile(file){
-  if(!file)return;
-  const t=GENESIS_I18N.t;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const result=importSvgText(String(reader.result),file.name);
-      const cleanInfo=[
-        result.removedBackground?t('svg.background',{count:result.removedBackground}):'',
-        result.removedFrames?t('svg.frames',{count:result.removedFrames}):'',
-        result.removedDegenerate?t('svg.degenerate',{count:result.removedDegenerate}):'',
-        result.cleanedPoints?t('svg.cleaned',{count:result.cleanedPoints}):''
-      ].filter(Boolean).join('\n');
-      alert(t('svg.success',{source:result.source,count:result.paths,paths:t(result.paths===1?'svg.path':'svg.paths'),details:cleanInfo?'\n\n'+cleanInfo:''}));
-      go();
-    }catch(err){alert(t('svg.error',{message:err.message}));}
-    finally{svgFile.value='';}
-  };
-  reader.onerror=()=>{alert(t('svg.readError'));svgFile.value='';};
-  reader.readAsText(file);
+  if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const result=importSvgText(String(reader.result),file.name);const cleanInfo=[result.removedBackground?`${result.removedBackground} background subpath${result.removedBackground===1?'':'s'} ignored.`:'',result.removedFrames?`${result.removedFrames} background frame${result.removedFrames===1?'':'s'} removed.`:'',result.removedDegenerate?`${result.removedDegenerate} degenerate subpath${result.removedDegenerate===1?'':'s'} ignored.`:'',result.cleanedPoints?`${result.cleanedPoints} repeated point${result.cleanedPoints===1?'':'s'} cleaned.`:''].filter(Boolean).join('\n');alert(`GENESIS interpreted ${result.source}.\n\n${result.paths} path${result.paths===1?'':'s'} imported as Custom Primitive.${cleanInfo?'\n\n'+cleanInfo:''}`);go();}catch(err){alert(`SVG could not be imported.\n\n${err.message}`);}finally{svgFile.value='';}};reader.onerror=()=>{alert('SVG could not be read.');svgFile.value='';};reader.readAsText(file);
 }
 
 const CONFIG_SCHEMA_VERSION = 3;
@@ -2902,7 +2884,7 @@ function exportImage(){
   };
   img.onerror=()=>{
     URL.revokeObjectURL(url);
-    alert(GENESIS_I18N.t('image.exportError'));
+    alert('GENESIS image could not be exported.');
   };
   img.src=url;
 }
@@ -2915,13 +2897,13 @@ function importConfigFile(file){
       const cfg=JSON.parse(reader.result);
       restoreConfig(cfg);
     }catch(err){
-      alert(GENESIS_I18N.t('config.loadError',{message:err.message}));
+      alert(`GENESIS config could not be loaded.\\n\\n${err.message}`);
     }finally{
       q('configFile').value='';
     }
   };
   reader.onerror=()=>{
-    alert(GENESIS_I18N.t('config.readError'));
+    alert('GENESIS config could not be read.');
     q('configFile').value='';
   };
   reader.readAsText(file);

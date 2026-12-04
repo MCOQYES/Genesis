@@ -1,11 +1,11 @@
-# GENESIS 1.0 — Internationalization notes
+# GENESIS 1.0 — Language foundation (work in progress)
+
+This package introduces the first shared EN/ES language layer for the application and manual.
 
 - `i18n.js` is shared by `index.html` and `manual.html`.
-- English is the source/default language; Spanish is selected through the EN | ES control.
-- The selected language is stored in `localStorage` under `genesis-language` and can also be requested with `?lang=en` or `?lang=es`.
-- The application interface, About panel, welcome message, mobile navigation and the GENESIS 1.0 manual have an EN/ES translation pass.
-- Runtime strings created by application code should use `GENESIS_I18N.t('English source string')` rather than relying only on static DOM translation.
+- The language preference is stored in `localStorage` under `genesis-language`.
+- English remains the source/default language.
+- The selector is available in both pages; switching language preserves the choice when navigating between them.
+- The initial Spanish dictionary covers the main application controls and manual section headings.
 
-## Remaining localization audit
-
-The Spanish pass still needs a final runtime review of less frequently used confirmations, error paths and accessibility labels, especially configuration import/export, WARP confirmation, primitive-editor validation and browser-specific export failures. Treat missing strings as audit findings, not as permission to silently leave mixed-language messages in the release.
+This is the infrastructure and first translation pass, not the completed Spanish localization. Remaining work includes translating all explanatory manual paragraphs, dynamic status/error messages, primitive-editor help, import/export dialogs and any text generated inside application functions. Those should be migrated in controlled batches and tested without changing generation behavior.
