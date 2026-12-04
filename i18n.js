@@ -312,6 +312,15 @@
     const raw = node.nodeValue;
     const trimmed = raw.trim();
     if (!trimmed) return;
+
+    /* Keep semantic option values stable when their visible labels are translated.
+       Without an explicit value attribute, HTML derives option.value from its text.
+       The welcome generator and SH registry rely on the canonical English keys. */
+    const parent = node.parentElement;
+    if (parent && parent.tagName === 'OPTION' && !parent.hasAttribute('value')) {
+      parent.setAttribute('value', parent.value);
+    }
+
     const source = reverse[trimmed] || trimmed;
     const translated = dictionaries.es[source];
     if (translated !== undefined) node.nodeValue = raw.replace(trimmed, translated);
