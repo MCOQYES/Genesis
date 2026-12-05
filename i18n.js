@@ -346,7 +346,7 @@
     wrap.style.cssText = page === 'manual'
       ? 'display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:0 0 12px;font-size:11px;opacity:.8'
       : 'display:flex;align-items:center;gap:4px;font-size:9px;opacity:.8;white-space:nowrap;margin:0;min-width:0';
-    wrap.innerHTML = '<span>LANG</span><select id="genesisLanguage" aria-label="Language"><option value="en">EN</option><option value="es">ES</option></select>';
+    //wrap.innerHTML = '<span>LANG</span><select id="genesisLanguage" aria-label="Language"><option value="en">EN</option><option value="es">ES</option></select>';
     if (page === 'manual') {
       host.insertBefore(wrap, host.firstChild);
       wrap.querySelector('select').addEventListener('change', e => setLanguage(e.target.value));
